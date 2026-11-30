@@ -290,3 +290,5 @@
 .matrix h4 { margin: 0 0 6px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
 .matrix .best { box-shadow: inset 0 0 0 1.5px rgba(255, 91, 46, .7); }
 @media (max-width: 520px) { .matrix { grid-template-columns: 1fr; } }
+.prose a.share__btn { color: var(--beige); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .prose a.share__btn:hover { color: var(--ink); } }

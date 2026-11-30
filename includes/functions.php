@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+// No anunciar la versión de PHP en las cabeceras (lo marca como advertencia Seobility).
+if (!headers_sent()) {
+    header_remove('X-Powered-By');
+}
+
 /** Escapa texto para HTML. */
 function e(?string $value): string
 {

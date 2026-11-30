@@ -88,7 +88,7 @@ require dirname(__DIR__) . '/partials/blog-top.php';
   <article class="post">
     <header class="art__head wrap">
       <nav class="crumbs" aria-label="Migas de pan">
-        <a href="./">Inicio</a><span>/</span><a href="blog/">Blog</a><span>/</span><a href="blog/?servicio=<?= e($serv['id']) ?>"><?= e($serv['pick']) ?></a>
+        <a href="./">Inicio</a><span>/</span><a href="blog/">Blog de Zest</a><span>/</span><a href="blog/?servicio=<?= e($serv['id']) ?>"><?= e($serv['pick']) ?></a>
       </nav>
       <span class="pcard__tag art__tag"><?= ico($serv['icon'], 'ico') ?> <?= e($serv['pick']) ?></span>
       <h1 class="art__title"><?= e($post['titulo']) ?></h1>
@@ -128,6 +128,11 @@ require dirname(__DIR__) . '/partials/blog-top.php';
             <?php endforeach; ?>
           </div>
         <?php endif; ?>
+
+        <div class="share-box">
+          <span class="label"><span>●</span> Compartí esta guía</span>
+          <?php $shareUrl = $canonical; $shareText = $post['titulo']; $shareClass = ''; require dirname(__DIR__) . '/partials/compartir.php'; ?>
+        </div>
 
         <?php if ($landing): ?>
         <aside class="acta">

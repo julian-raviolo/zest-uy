@@ -583,3 +583,11 @@ html:not(.js) .art .a-draw { stroke-dashoffset: 0; }
 @media (hover: hover) and (pointer: fine) { .wa:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 18px 36px -10px rgba(37, 211, 102, .55); } }
 /* En celular, mientras el aviso de cookies está abierto, el botón no se le superpone */
 @media (max-width: 700px) { .cookies:not([hidden]) ~ .wa { opacity: 0; pointer-events: none; } }
+
+/* Compartir en redes */
+.share { display: flex; flex-wrap: wrap; gap: 8px; }
+.share__btn { padding: 9px 14px; border-radius: 999px; font-size: 14px; color: var(--beige); box-shadow: inset 0 0 0 1px var(--line-2); transition: color .2s, box-shadow .2s, background-color .2s; }
+@media (hover: hover) and (pointer: fine) { .share__btn:hover { color: var(--ink); background: var(--orange); box-shadow: none; } }
+.share--mini .share__btn { padding: 6px 11px; font-size: 13px; }
+.footer__share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; font-size: 13px; color: var(--beige-dim); }
+.share-box { margin-top: 48px; display: grid; gap: 14px; }
