@@ -1,6 +1,12 @@
 <footer class="footer">
   <div class="wrap">
+    <p class="footer__ask">¿Hablamos de tu negocio?</p>
     <a class="footer__mail" href="mailto:<?= e($email) ?>"><?= e($email) ?></a>
+    <?php $__wa = 'https://wa.me/' . preg_replace('/\D+/', '', (string) ($contact['whatsapp'] ?? '')) . '?text=' . rawurlencode('Hola, vi la web de Zest y quiero una propuesta.'); ?>
+    <div class="footer__cta">
+      <a class="btn" href="/#contacto">Pedir diagnóstico gratis</a>
+      <a class="btn btn--ghost" href="<?= e($__wa) ?>" target="_blank" rel="noopener" data-wa>Escribir por WhatsApp</a>
+    </div>
     <a class="footer__ig" href="https://instagram.com/<?= e($contact['instagram']) ?>" target="_blank" rel="noopener"><?= ico('instagram', 'footer__ig-ico') ?>@<?= e($contact['instagram']) ?></a>
     <div class="footer__row">
       <span class="brand">
