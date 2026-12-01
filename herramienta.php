@@ -60,7 +60,31 @@ require __DIR__ . '/partials/landing-top.php';
           </label>
           <button class="btn" type="submit"><?= e($T['boton']) ?> <?= ico('arrow', 'btn__ico') ?></button>
         </form>
-        <p class="dg-hint">Es gratis y no guardamos la dirección que revisás.</p>
+        <p class="dg-hint">Es gratis y no guardamos la dirección que revisás. Podés pegar la página principal o cualquier página de tu web.</p>
+        <details class="dg-how">
+          <summary>¿Cómo copio el link de mi web?</summary>
+          <div class="dg-how__grid">
+            <div>
+              <h4>Desde la computadora</h4>
+              <ol>
+                <li>Abrí tu página web en el navegador.</li>
+                <li>Hacé clic en la barra de arriba, donde está la dirección: se selecciona sola.</li>
+                <li>Copiá con <kbd>Ctrl</kbd> + <kbd>C</kbd> (en Mac <kbd>⌘</kbd> + <kbd>C</kbd>).</li>
+                <li>Volvé acá, hacé clic en el recuadro y pegá con <kbd>Ctrl</kbd> + <kbd>V</kbd> (Mac <kbd>⌘</kbd> + <kbd>V</kbd>).</li>
+              </ol>
+            </div>
+            <div>
+              <h4>Desde el celular</h4>
+              <ol>
+                <li>Abrí tu página web en el navegador.</li>
+                <li>Tocá la barra de arriba donde dice la dirección.</li>
+                <li>Tocá <b>Copiar</b> (o mantené apretado el texto y elegí Copiar).</li>
+                <li>Volvé acá, mantené apretado el recuadro y elegí <b>Pegar</b>.</li>
+              </ol>
+            </div>
+          </div>
+          <p class="dg-how__tip">No importa si tiene <b>https://</b> o <b>www</b>: con que se vea tu dirección alcanza.</p>
+        </details>
         <p class="notice notice--error" id="dg-err" role="alert" hidden></p>
         <div class="dg-loading" id="dg-loading" hidden><span class="dg-spin"></span><span id="dg-step"></span></div>
         <div class="dg-result" id="dg-result" hidden></div>

@@ -78,7 +78,7 @@ function existe(string $url, bool $allowLocal): bool
     return $r !== null && $r['code'] === 200 && $r['html'] !== '';
 }
 
-$modo = in_array($_POST['modo'] ?? 'web', ['web', 'seguridad', 'compartir'], true) ? (string) ($_POST['modo'] ?? 'web') : 'web';
+$modo = in_array($_POST['modo'] ?? 'web', ['web', 'seguridad', 'compartir', 'seo'], true) ? (string) ($_POST['modo'] ?? 'web') : 'web';
 $entrada = (string) ($_POST['url'] ?? '');
 if (!url_segura($entrada, $allowLocal)) { salir(['error' => 'No pudimos acceder a esa dirección. Revisá que esté bien escrita (por ejemplo: minegocio.com.uy).'], 422); }
 $r = bajar($entrada, $allowLocal);
@@ -118,6 +118,29 @@ if ($modo === 'seguridad') {
     $c[] = ['csp', 'Política de contenido (CSP)', 12, isset($h['content-security-policy']) ? 1 : 0.0, 'No hay una política que limite qué scripts pueden ejecutarse en tu página.', ''];
     $tech = ($h['x-powered-by'] ?? '') . ' ' . ($h['server'] ?? '');
     $c[] = ['tecnologia', 'No revela tecnología', 10, preg_match('/\d+\.\d+/', $tech) || isset($h['x-powered-by']) ? 0 : 1, 'El servidor muestra qué tecnología y versión usa, lo que facilita ataques dirigidos.', ''];
+} elseif ($modo === 'seo') {
+    $c = [];
+    $lt = mb_strlen($title);
+    $c[] = ['titulo', 'Título de la página', 12, $lt >= 15 && $lt <= 65 ? 1 : ($lt > 0 ? 0.5 : 0), $lt === 0 ? 'La página no tiene título: Google muestra algo genérico y pierde clics.' : 'El título tiene ' . $lt . ' caracteres; lo ideal es entre 15 y 65 para que no se corte.', ''];
+    $ld = mb_strlen($desc);
+    $c[] = ['descripcion', 'Descripción para Google', 12, $ld >= 70 && $ld <= 170 ? 1 : ($ld > 0 ? 0.5 : 0), $ld === 0 ? 'No hay descripción: Google arma un texto al azar al mostrar tu página.' : 'La descripción tiene ' . $ld . ' caracteres; lo ideal es entre 70 y 170.', ''];
+    $c[] = ['h1', 'Un título principal (H1)', 10, $h1 === 1 ? 1 : ($h1 > 1 ? 0.5 : 0), $h1 === 0 ? 'No hay un título principal: Google no sabe de qué trata la página.' : 'Hay ' . $h1 . ' títulos principales; debería haber uno solo.', ''];
+    $c[] = ['h2', 'Subtítulos ordenados (H2)', 6, $xp->query('//h2')->length >= 2 ? 1 : ($xp->query('//h2')->length === 1 ? 0.5 : 0), 'Faltan subtítulos: la página es difícil de leer y de interpretar para Google.', ''];
+    $tieneSchema = $xp->query('//script[@type="application/ld+json"]')->length > 0;
+    foreach ($xp->query('//script|//style|//noscript') as $n) { $n->parentNode?->removeChild($n); }
+    $palabras = str_word_count(preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', (string) ($xp->query('//body')->item(0)?->textContent ?? '')), 0, 'áéíóúñüÁÉÍÓÚÑÜ');
+    $c[] = ['contenido', 'Cantidad de contenido', 10, $palabras >= 300 ? 1 : ($palabras >= 150 ? 0.5 : 0), 'La página tiene unas ' . $palabras . ' palabras; con menos de 300 cuesta posicionar.', ''];
+    $canon = $attr('//link[@rel="canonical"]/@href');
+    $c[] = ['canonical', 'Dirección canónica', 8, $canon !== '' ? 1 : 0, 'Falta la etiqueta canonical: Google puede tomar versiones duplicadas de la misma página.', ''];
+    $noidx = stripos($attr('//meta[@name="robots"]/@content'), 'noindex') !== false || stripos($r['headers']['x-robots-tag'] ?? '', 'noindex') !== false;
+    $c[] = ['indexable', 'Permite que Google la indexe', 12, $noidx ? 0 : 1, 'La página tiene “noindex”: le dice a Google que NO la muestre en los resultados.', ''];
+    $c[] = ['idioma', 'Idioma declarado', 4, $attr('//html/@lang') !== '' ? 1 : 0, 'No se declara el idioma de la página.', ''];
+    $imgs2 = $xp->query('//img'); $alt2 = 0;
+    foreach ($imgs2 as $im) { if (trim((string) $im->getAttribute('alt')) !== '') { $alt2++; } }
+    $c[] = ['imagenes', 'Imágenes con descripción (alt)', 8, $imgs2->length === 0 || $alt2 / $imgs2->length >= 0.8 ? 1 : ($alt2 > 0 ? 0.5 : 0), 'Muchas imágenes no tienen texto alternativo: pierden posicionamiento en Google Imágenes.', ''];
+    $c[] = ['schema', 'Datos estructurados', 8, $tieneSchema ? 1 : 0, 'No hay datos estructurados: Google no puede mostrar resultados enriquecidos.', ''];
+    $c[] = ['robots', 'Archivo robots.txt', 5, existe($orig . '/robots.txt', $allowLocal) ? 1 : 0, 'No hay robots.txt para guiar a los buscadores.', ''];
+    $c[] = ['sitemap', 'Mapa del sitio (sitemap)', 5, existe($orig . '/sitemap.xml', $allowLocal) ? 1 : 0, 'No hay sitemap.xml: Google tarda más en encontrar todas tus páginas.', ''];
 } elseif ($modo === 'compartir') {
     $img = $attr('//meta[@property="og:image"]/@content');
     if ($img !== '' && !preg_match('#^https?://#i', $img)) { $img = $img[0] === '/' ? $orig . $img : $orig . '/' . $img; }
