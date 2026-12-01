@@ -57,10 +57,11 @@
     const f = $('#calc-form'), err = $('#dg-err'), out = $('#dg-result'), C = T.calc;
     const peso = (n) => '$ ' + Math.round(n).toLocaleString('es-UY');
     const rango = (a, b, fmt) => { const x = fmt(a), y = fmt(b); return x === y ? x : `${x} – ${y}`; };
-    const num = (n) => Math.round(n).toLocaleString('es-UY');
+    const num = (n) => n > 0 && n < 1 ? '< 1' : Math.round(n).toLocaleString('es-UY');
     f.addEventListener('submit', (ev) => {
       ev.preventDefault(); err.hidden = true; out.hidden = true;
-      const v = (k) => parseFloat(f[k].value) || 0;
+      // acepta 15000, 15.000, 15,000 o $ 15.000
+      const v = (k) => { const s = String(f[k].value).replace(/[^0-9,.]/g, ''); const t = /^\d{1,3}([.,]\d{3})+$/.test(s) ? s.replace(/[.,]/g, '') : s.replace(',', '.'); return parseFloat(t) || 0; };
       const obj = f.objetivo.value, canal = f.canal.value, pres = v('presupuesto'), meta = v('meta'), ticket = v('ticket'), cierre = parseFloat(f.cierre.value);
       if (pres <= 0 && meta <= 0) { err.textContent = 'Completá tu inversión mensual o tu meta de resultados.'; err.hidden = false; return; }
       if (obj === 'ventas' && ticket <= 0) { err.textContent = 'Para ventas online necesitamos el valor promedio de una venta.'; err.hidden = false; return; }
@@ -89,6 +90,7 @@
         if (pres > 0) { const cubre = Math.min(100, Math.round((alto / meta) * 100)); h += ` Con tu inversión actual podrías cubrir aproximadamente el <b>${cubre}%</b> de tu meta en el mejor escenario.`; }
         h += '</div>';
       }
+      if (pres > 0 && alto < 1) h += '<p class="dg-note dg-note--warn">Con esa inversión no alcanza para generar resultados medibles: probá con un monto mayor o una meta más baja.</p>';
       if (pres > 0 && pres < 6000) h += '<p class="dg-note dg-note--warn">Con menos de $ 6.000 por mes las campañas suelen tener muy pocos datos para optimizarse. Conviene concentrar la inversión en un solo canal.</p>';
       h += `<p class="dg-note">Estimación orientativa con promedios del mercado uruguayo. El resultado real depende de tu oferta, tu web, tu rubro y tu zona. La inversión en anuncios se paga aparte, directo a Google o Meta.</p>
         <a class="btn" href="${window.ZEST_FORM}#consulta" data-informe>Quiero una propuesta de campaña ${arrow}</a>`;
