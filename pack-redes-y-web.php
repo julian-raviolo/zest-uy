@@ -18,6 +18,7 @@ $minimo = min(array_column($pack['planes'], 'precio'));
 $pageTitle = 'Pack mensual de redes sociales y página web en Uruguay | Zest';
 $pageDesc  = 'Web propia con dominio y hosting más gestión de redes sociales, por un precio fijo al mes. Desde $ ' . $fmt($minimo) . ' mensuales, con contrato anual.';
 $canonical = $base . '/pack-redes-y-web/';
+$selfPath  = '/pack-redes-y-web/';
 $schema = ['@context' => 'https://schema.org', '@graph' => [
     [
         '@type' => 'Service', 'name' => 'Pack mensual de redes sociales y página web', 'description' => $pageDesc, 'areaServed' => 'UY',
@@ -55,10 +56,10 @@ require __DIR__ . '/partials/landing-top.php';
         <p class="label" data-reveal><span>●</span> Pack mensual · contrato anual</p>
         <h1 class="lp-h1" id="lp-h1" data-reveal style="--d:60ms">Tu web y tus redes, resueltas por <em>un precio fijo</em> al mes</h1>
         <p class="lp-lead" data-reveal style="--d:120ms">Web propia con dominio y hosting, más gestión de redes sociales con contenido todos los meses. Un equipo, una cuota y cero vueltas.</p>
-        <div class="lp-price-hint" data-reveal style="--d:160ms">Desde <strong>$&nbsp;<?= $fmt($minimo) ?></strong> por mes</div>
+        <div class="lp-price-hint" data-reveal style="--d:160ms">Desde <strong>$&nbsp;<?= $fmt($minimo) ?></strong> por mes <span>· contratando el servicio anual</span></div>
         <div class="lp-cta" data-reveal style="--d:200ms">
-          <a class="btn" href="#planes">Ver los planes <?= ico('arrow', 'btn__ico') ?></a>
-          <a class="btn btn--ghost" href="#consulta">Hablar con Zest</a>
+          <a class="btn" href="<?= e($selfPath) ?>#planes">Ver los planes <?= ico('arrow', 'btn__ico') ?></a>
+          <a class="btn btn--ghost" href="<?= e($selfPath) ?>#consulta">Hablar con Zest</a>
         </div>
       </div>
       <div class="lp-hero__art" data-reveal style="--d:140ms" aria-hidden="true">
@@ -116,10 +117,11 @@ require __DIR__ . '/partials/landing-top.php';
           <h3 class="plan__name"><?= e($p['nombre']) ?></h3>
           <p class="plan__lead"><?= e($p['bajada']) ?></p>
           <p class="plan__price"><span>$</span><b><?= $fmt($p['precio']) ?></b><small>/ mes</small></p>
+          <p class="plan__annual">Precio con contrato anual (12 meses)</p>
           <div class="plan__group"><h4>Tu web</h4><ul><?php foreach ($p['web'] as $x): ?><li><?= ico('check', 'lp-ck') ?><?= e($x) ?></li><?php endforeach; ?></ul></div>
           <div class="plan__group"><h4>Tus redes</h4><ul><?php foreach ($p['redes'] as $x): ?><li><?= ico('check', 'lp-ck') ?><?= e($x) ?></li><?php endforeach; ?></ul></div>
           <div class="plan__group"><h4>Y además</h4><ul><?php foreach ($p['extra'] as $x): ?><li><?= ico('check', 'lp-ck') ?><?= e($x) ?></li><?php endforeach; ?></ul></div>
-          <a class="btn<?= $p['destacado'] ? '' : ' btn--ghost' ?> btn--block" href="#consulta" data-plan="<?= e($p['nombre']) ?>">Elegir <?= e($p['nombre']) ?></a>
+          <a class="btn<?= $p['destacado'] ? '' : ' btn--ghost' ?> btn--block" href="<?= e($selfPath) ?>#consulta" data-plan="<?= e($p['nombre']) ?>">Elegir <?= e($p['nombre']) ?></a>
         </article>
         <?php endforeach; ?>
       </div>
@@ -129,7 +131,7 @@ require __DIR__ . '/partials/landing-top.php';
           <h3>¿Necesitás algo más grande o distinto?</h3>
           <p>Más volumen de contenido, más redes, una tienda online o campañas a tu medida. Armamos un plan a consultar.</p>
         </div>
-        <a class="btn btn--ghost" href="#consulta" data-plan="Plan a medida (a consultar)">Quiero un plan a medida <?= ico('arrow', 'btn__ico') ?></a>
+        <a class="btn btn--ghost" href="<?= e($selfPath) ?>#consulta" data-plan="Plan a medida (a consultar)">Quiero un plan a medida <?= ico('arrow', 'btn__ico') ?></a>
       </aside>
     </div>
   </section>
@@ -183,9 +185,18 @@ require __DIR__ . '/partials/landing-top.php';
   document.querySelectorAll('[data-plan]').forEach(function (a) {
     a.addEventListener('click', function () {
       var s = document.querySelector('select[name="extra[plan]"]');
-      if (s) s.value = a.getAttribute('data-plan');
+      if (!s) return;
+      s.value = a.getAttribute('data-plan');
+      var f = s.closest('label') || s;
+      f.classList.remove('is-flash'); void f.offsetWidth; f.classList.add('is-flash');
+      setTimeout(function () { try { s.focus({ preventScroll: true }); } catch (e) {} }, 700);
     });
   });
+  // También funciona con /pack-redes-y-web/?plan=Crecimiento#consulta
+  (function () {
+    var q = new URLSearchParams(location.search).get('plan'), s = document.querySelector('select[name="extra[plan]"]');
+    if (q && s) { for (var i = 0; i < s.options.length; i++) if (s.options[i].value.toLowerCase() === q.toLowerCase()) s.selectedIndex = i; }
+  })();
 </script>
 <?php $year = date('Y'); require __DIR__ . '/partials/footer.php'; ?>
 </body>

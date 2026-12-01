@@ -28,6 +28,7 @@ $hl = static fn (string $t): string => preg_replace('/\*(.+?)\*/', '<em>$1</em>'
 $pageTitle = $L['title'] . ' | Zest';
 $pageDesc  = $L['desc'];
 $canonical = $base . '/servicios/' . $slug . '/';
+$selfPath  = '/servicios/' . $slug . '/';
 $schema = ['@context' => 'https://schema.org', '@graph' => [
     [
         '@type' => 'Service', 'name' => $L['title'], 'description' => $L['desc'], 'areaServed' => 'UY',
@@ -68,8 +69,8 @@ require dirname(__DIR__) . '/partials/landing-top.php';
         <h1 class="lp-h1" id="lp-h1" data-reveal style="--d:60ms"><?= $hl($L['h1']) ?></h1>
         <p class="lp-lead" data-reveal style="--d:120ms"><?= e($L['lead']) ?></p>
         <div class="lp-cta" data-reveal style="--d:180ms">
-          <a class="btn" href="#consulta" data-want="<?= e($L['kicker']) ?>">Pedir propuesta <?= ico('arrow', 'btn__ico') ?></a>
-          <a class="btn btn--ghost" href="#como">Ver cómo trabajamos</a>
+          <a class="btn" href="<?= e($selfPath) ?>#consulta" data-want="<?= e($L['kicker']) ?>">Pedir propuesta <?= ico('arrow', 'btn__ico') ?></a>
+          <a class="btn btn--ghost" href="<?= e($selfPath) ?>#como">Ver cómo trabajamos</a>
         </div>
       </div>
       <div class="lp-hero__art is-active" data-reveal style="--d:140ms">
@@ -142,7 +143,7 @@ require dirname(__DIR__) . '/partials/landing-top.php';
           <ul class="lp-who__list">
             <?php foreach ($L['para'] as $p): ?><li><span class="lp-tick lp-tick--dark"><?= ico('check') ?></span><span><?= e($p) ?></span></li><?php endforeach; ?>
           </ul>
-          <a class="btn btn--dark" href="#consulta">Quiero mi propuesta <?= ico('arrow', 'btn__ico') ?></a>
+          <a class="btn btn--dark" href="<?= e($selfPath) ?>#consulta">Quiero mi propuesta <?= ico('arrow', 'btn__ico') ?></a>
         </div>
       </div>
     </div>

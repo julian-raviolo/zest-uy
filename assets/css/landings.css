@@ -199,3 +199,9 @@ html:not(.js) .road { --p: 1; }
 .custom p { margin: 0; font-size: 15px; line-height: 1.5; max-width: 60ch; }
 .custom .btn { justify-self: start; }
 @media (min-width: 900px) { .custom { grid-template-columns: auto 1fr auto; gap: 24px; padding: 28px 34px; } }
+
+/* Pack: aclaración de contrato anual y plan elegido */
+.plan__annual { margin: -4px 0 4px; font-size: 13px; color: var(--beige-dim); }
+.lp-price-hint span { color: var(--beige-dim); font-size: 14px; }
+.is-flash .field__input, .field__input.is-flash { animation: flashSel 1.6s var(--ease); }
+@keyframes flashSel { 0%, 60% { box-shadow: 0 0 0 3px var(--orange); } 100% { box-shadow: 0 0 0 0 rgba(255, 91, 46, 0); } }
