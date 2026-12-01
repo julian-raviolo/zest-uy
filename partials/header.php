@@ -9,7 +9,7 @@
       <a href="#proceso">Proceso</a>
       <a href="#preguntas">Preguntas</a>
       <div class="nav__dd">
-        <a href="/herramientas/" aria-haspopup="true">Herramientas</a>
+        <a class="nav__tools" href="/herramientas/" aria-haspopup="true">Herramientas<svg class="nav__chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></a>
         <?php $__h = require dirname(__DIR__) . '/includes/herramientas.php'; ?>
         <div class="dd">
           <?php foreach ($__h['categorias'] as $__k => [$__n]): ?>
