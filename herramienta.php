@@ -14,7 +14,6 @@ $base     = rtrim($site['url'], '/');
 $slug = preg_replace('/[^a-z0-9-]/', '', (string) ($_GET['slug'] ?? ''));
 if (!isset($H['herramientas'][$slug])) { header('Location: /herramientas/', true, 302); exit; }
 $T = $H['herramientas'][$slug];
-$cat = $H['categorias'][$T['cat']];
 $hl = static fn (string $t): string => preg_replace('/\*(.+?)\*/', '<em>$1</em>', e($t));
 
 $pageTitle = $T['titulo'] . ' gratis | Zest';
@@ -56,7 +55,7 @@ require __DIR__ . '/partials/landing-top.php';
   <section class="lp-hero dg-hero">
     <div class="wrap">
       <div class="dg-hero__copy">
-        <a class="lp-back" href="/herramientas/"><?= ico('arrow', 'lp-back__ico') ?> Herramientas · <?= e($cat[0]) ?></a>
+        <a class="lp-back" href="/herramientas/"><?= ico('arrow', 'lp-back__ico') ?> Herramientas gratuitas</a>
         <h1 class="lp-h1" data-reveal><?= $hl($T['h1']) ?></h1>
         <p class="lp-lead" data-reveal style="--d:80ms"><?= e($T['lead']) ?></p>
       </div>
