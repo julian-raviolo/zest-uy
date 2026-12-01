@@ -82,7 +82,7 @@
         if (obj !== 'ventas') h += `<div class="dg-kpi"><small>ventas estimadas</small><b>${rango(ventasMin, ventasMax, (n) => num(Math.max(n, 0)))}</b></div>`;
         if (ticket > 0) h += `<div class="dg-kpi"><small>facturación estimada</small><b>${rango(ventasMin * ticket, ventasMax * ticket, peso)}</b></div>`;
         h += '</div>';
-        if (ticket > 0) { const r1 = ventasMin * ticket / pres, r2 = ventasMax * ticket / pres; h += `<p class="dg-note">Retorno estimado: por cada $ 1 invertido volverían entre <b>$ ${r1.toFixed(1).replace('.', ',')}</b> y <b>$ ${r2.toFixed(1).replace('.', ',')}</b>.</p>`; }
+        if (ticket > 0) { const r1 = ventasMin * ticket / pres, r2 = ventasMax * ticket / pres; h += `<p class="dg-note">Retorno estimado: por cada <b>$ 100</b> que invertís en anuncios, tu facturación sería de entre <b>$ ${num(r1 * 100)}</b> y <b>$ ${num(r2 * 100)}</b> (pesos uruguayos), es decir, entre ${r1.toFixed(1).replace('.', ',')} y ${r2.toFixed(1).replace('.', ',')} veces lo invertido.</p>`; }
       }
       if (meta > 0) {
         const necMin = obj === 'ventas' ? meta * costoMin : meta * costoMin, necMax = meta * costoMax;
