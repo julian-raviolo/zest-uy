@@ -93,7 +93,7 @@ require __DIR__ . '/partials/landing-top.php';
       </div>
       <div data-reveal style="--d:80ms">
         <p class="label"><span>●</span> Qué vas a encontrar</p>
-        <h2 class="h2" id="guia-title">16 páginas, casos reales de uso y cero relleno</h2>
+        <h2 class="h2" id="guia-title">16 páginas, casos de ejemplo y cero relleno</h2>
         <ul class="dg-toc">
           <?php foreach (['Tu cliente y tu propuesta de valor', 'Marca mínima', 'Tu página web', 'Google y Maps', 'Redes sociales', 'Anuncios pagos', 'Medición', 'Ventas y seguimiento', 'Plan de 30 días, semana por semana', 'Tres casos completos: restaurante, tienda online y servicios', 'Errores que más cuestan y checklist final'] as $i => $c): ?>
           <li><span><?= $i + 1 ?></span><?= e($c) ?></li>
