@@ -8,8 +8,9 @@
       <a href="#servicios">Servicios</a>
       <a href="#proceso">Proceso</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="blog/">Blog</a>
       <div class="nav__dd">
-        <a class="nav__tools" href="/herramientas/" aria-haspopup="true">Herramientas<svg class="nav__chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></a>
+        <a class="nav__tools" href="/herramientas/" aria-haspopup="true">Herramientas gratuitas<svg class="nav__chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></a>
         <?php $__h = require dirname(__DIR__) . '/includes/herramientas.php'; ?>
         <div class="dd">
           <?php foreach ($__h['categorias'] as $__k => [$__n]): ?>
@@ -20,7 +21,6 @@
           <div class="dd__all"><a href="/herramientas/">Ver todas las herramientas →</a></div>
         </div>
       </div>
-      <a href="blog/">Blog</a>
     </nav>
     <a class="btn btn--sm" href="#contacto">Contacto</a>
   </div>
