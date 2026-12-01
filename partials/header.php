@@ -13,12 +13,24 @@
         <a class="nav__tools" href="/herramientas/" aria-haspopup="true">Herramientas gratuitas<svg class="nav__chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></a>
         <?php $__h = require dirname(__DIR__) . '/includes/herramientas.php'; ?>
         <div class="dd">
-          <?php foreach ($__h['categorias'] as $__k => [$__n]): ?>
-          <div class="dd__cat"><h4><?= e($__n) ?></h4>
-            <?php foreach ($__h['herramientas'] as $__s => $__t): if ($__t['cat'] === $__k): ?><a href="/herramientas/<?= e($__s) ?>/"><?= e($__t['titulo']) ?></a><?php endif; endforeach; ?>
+          <div class="dd__list">
+            <?php $__i = 0; foreach ($__h['herramientas'] as $__s => $__t): $__feat = !empty($__t['destacada']); ?>
+            <a class="dd__item<?= $__feat ? ' dd__item--feat' : '' ?>" href="/herramientas/<?= e($__s) ?>/" data-k="<?= e($__s) ?>">
+              <span class="dd__ico"><?= ico($__t['icono']) ?></span>
+              <span class="dd__txt"><b><?= e($__feat ? 'Guía gratis: lanzá tu negocio online' : $__t['titulo']) ?></b><small><?= e($__t['corto']) ?></small></span>
+              <?php if ($__feat): ?><span class="dd__tag">Gratis · PDF</span><?php endif; ?>
+            </a>
+            <?php endforeach; ?>
+            <a class="dd__all" href="/herramientas/">Ver todas las herramientas →</a>
           </div>
-          <?php endforeach; ?>
-          <div class="dd__all"><a href="/herramientas/">Ver todas las herramientas →</a></div>
+          <div class="dd__stage" aria-hidden="true">
+            <div class="st st--guia"><div class="st-book"><span class="st-book__logo"><?= zest_mark('#FF5B2E', '#F2EFE6', 'st-book__mark', '') ?><i>zest</i></span><b>Lanzá tu negocio <em>online</em> en 30 días</b></div><span class="st-badge">16 páginas · PDF</span></div>
+            <div class="st st--diagnostico-web"><svg class="st-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg"/></svg><div class="st-lines"><i></i><i></i><i></i></div></div>
+            <div class="st st--chequeo-seo"><div class="st-search"><span></span><u></u></div><div class="st-res r1"><i></i><i></i></div><div class="st-res r2"><i></i><i></i></div><div class="st-res r3"><i></i><i></i></div></div>
+            <div class="st st--seguridad-web"><svg class="st-shield" viewBox="0 0 100 120"><path class="s" d="M50 8l38 14v32c0 28-17 46-38 58C29 100 12 82 12 54V22z"/><path class="c" d="M32 60l14 14 24-28"/></svg><span class="st-pulse"></span></div>
+            <div class="st st--calculadora-anuncios"><div class="st-bars"><i></i><i></i><i></i><i></i><i></i></div><svg class="st-trend" viewBox="0 0 200 100"><path d="M5 85 L55 62 L105 70 L155 30 L195 12"/></svg></div>
+            <div class="st st--auditoria-gratis"><div class="st-audit"><p><i></i><u></u></p><p><i></i><u></u></p><p><i></i><u></u></p></div><svg class="st-lens" viewBox="0 0 80 80"><circle cx="32" cy="32" r="22"/><path d="M48 48l24 24"/></svg></div>
+          </div>
         </div>
       </div>
     </nav>

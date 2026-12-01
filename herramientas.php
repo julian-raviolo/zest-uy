@@ -27,22 +27,37 @@ require __DIR__ . '/partials/landing-top.php';
         <p class="label" data-reveal><span>●</span> Herramientas gratis</p>
         <h1 class="lp-h1" data-reveal style="--d:60ms">Diagnosticá tu negocio en <em>minutos</em>, sin costo</h1>
         <p class="lp-lead" data-reveal style="--d:120ms">Elegí una herramienta, obtené tu resultado al instante y, si querés el informe completo con qué mejorar y en qué orden, lo pedís y te lo mandamos.</p>
-        <div class="dg-jump" data-reveal style="--d:180ms">
-          <?php foreach ($H['categorias'] as $k => [$nom]): ?><a class="dg-chip" href="/herramientas/#<?= e($k) ?>"><?= e($nom) ?></a><?php endforeach; ?>
-        </div>
       </div>
     </div>
   </section>
 
-  <?php foreach ($H['categorias'] as $k => [$nom, $ico, $desc]): ?>
-  <section class="lp-sec dg-cat" id="<?= e($k) ?>" aria-labelledby="cat-<?= e($k) ?>">
+          <?php $feat = null; foreach ($H['herramientas'] as $s => $t) { if (!empty($t['destacada'])) { $feat = [$s, $t]; } } ?>
+  <?php if ($feat): [$fs, $ft] = $feat; ?>
+  <section class="lp-sec dg-feat-sec" aria-label="Guía destacada">
+    <div class="wrap">
+      <a class="dg-feat" href="/herramientas/<?= e($fs) ?>/" data-reveal>
+        <div class="dg-feat__txt">
+          <span class="dg-tagline">Lo más descargado · Gratis</span>
+          <h2>Lanzá tu negocio <em>online</em> en 30 días</h2>
+          <p><?= e($ft['lead']) ?></p>
+          <span class="btn">Descargar la guía <?= ico('arrow', 'btn__ico') ?></span>
+        </div>
+        <div class="dg-feat__book" aria-hidden="true">
+          <div class="dg-cover"><span class="dg-cover__logo"><?= zest_mark('#FF5B2E', '#F2EFE6', 'dg-cover__mark', '') ?><i>zest</i></span><span class="dg-cover__k">Guía práctica · Uruguay</span><b>Lanzá tu negocio <em>online</em> en 30 días</b><small>zest.uy</small></div>
+        </div>
+      </a>
+    </div>
+  </section>
+  <?php endif; ?>
+
+  <section class="lp-sec dg-cat" id="herramientas" aria-labelledby="cat-todas">
     <div class="wrap">
       <div class="dg-cat__head" data-reveal>
-        <span class="lp-ico"><?= ico($ico) ?></span>
-        <div><h2 class="h2" id="cat-<?= e($k) ?>"><?= e($nom) ?></h2><p><?= e($desc) ?></p></div>
+        <span class="lp-ico"><?= ico('medir') ?></span>
+        <div><h2 class="h2" id="cat-todas">Diagnósticos y calculadora</h2><p>Probalos gratis: el resultado es inmediato y el informe completo lo pedís cuando quieras.</p></div>
       </div>
       <div class="dg-grid">
-        <?php $i = 0; foreach ($H['herramientas'] as $slug => $t): if ($t['cat'] !== $k) { continue; } ?>
+        <?php $i = 0; foreach ($H['herramientas'] as $slug => $t): if (!empty($t['destacada'])) { continue; } ?>
         <a class="dg-card" href="/herramientas/<?= e($slug) ?>/" data-reveal style="--d:<?= $i++ * 70 ?>ms">
           <span class="lp-ico"><?= ico($t['icono']) ?></span>
           <h3><?= e($t['titulo']) ?></h3>
@@ -53,17 +68,16 @@ require __DIR__ . '/partials/landing-top.php';
       </div>
     </div>
   </section>
-  <?php endforeach; ?>
 
   <section class="lp-sec lp-sec--form">
     <div class="wrap">
       <div class="lp-form" data-reveal>
         <div class="lp-form__intro">
           <p class="label label--dark">¿Preferís que lo veamos juntos?</p>
-          <h2 class="lp-form__title">Una auditoría completa, sin compromiso</h2>
-          <p class="lp-form__lead">Revisamos tu web, tus redes y tus anuncios y te decimos por dónde empezar.</p>
+          <h2 class="lp-form__title">Una auditoría completa, gratis</h2>
+          <p class="lp-form__lead">Cada mes elegimos 3 negocios y revisamos su web, redes y ficha de Google.</p>
         </div>
-        <div class="lp-form__form"><a class="btn btn--block" href="/#contacto">Pedir una auditoría <?= ico('arrow', 'btn__ico') ?></a></div>
+        <div class="lp-form__form"><a class="btn btn--block" href="/herramientas/auditoria-gratis/">Postular a la auditoría gratis <?= ico('arrow', 'btn__ico') ?></a></div>
       </div>
     </div>
   </section>
