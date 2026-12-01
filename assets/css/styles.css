@@ -708,3 +708,31 @@ html:not(.js) .art .a-draw { stroke-dashoffset: 0; }
 .hero__micro { margin: -6px 0 0; font-size: 14px; color: var(--beige-dim); }
 .footer__ask { margin: 0 0 10px; font-family: var(--f-display); font-stretch: 108%; font-weight: 700; font-size: clamp(20px, 3vw, 28px); letter-spacing: -.02em; color: var(--white); }
 .footer__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 6px; }
+
+/* ---- Menú móvil ---- */
+.menu-btn { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 44px; height: 44px; margin-right: -8px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.menu-btn i { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--beige); transition: transform .3s var(--ease), opacity .2s; }
+.menu-btn[aria-expanded="true"] i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.header__inner { gap: 12px; }
+.mmenu { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain; background: #0B0B0A; box-shadow: 0 1px 0 var(--line), 0 24px 40px rgba(0, 0, 0, .5); }
+.mmenu[hidden] { display: none; }
+.mmenu__in { display: flex; flex-direction: column; padding-block: 8px 24px; }
+.mmenu__in > a:not(.btn) { display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 18px; color: var(--beige); box-shadow: inset 0 -1px 0 var(--line); }
+.mmenu__h { margin: 22px 0 4px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.mmenu__tool { font-size: 16px !important; min-height: 56px !important; }
+.mmenu__ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 91, 46, .12); color: var(--orange); }
+.mmenu__ico svg { width: 18px; height: 18px; }
+.mmenu .mmenu__all { color: var(--orange) !important; font-size: 15px !important; }
+.mmenu .btn { margin-top: 18px; }
+@media (min-width: 900px) { .menu-btn, .mmenu { display: none !important; } }
+
+/* ---- Tamaños táctiles en celular (mínimo ~44 px de alto) ---- */
+@media (max-width: 899px) {
+  .footer__nav { gap: 0 20px; }
+  .footer__nav a, .footer__ig, .legal__back { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__cookies { min-height: 44px; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+}
+.menu-open .cookies, .menu-open .wa { display: none !important; }

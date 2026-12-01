@@ -102,3 +102,20 @@
     });
   }
 })();
+
+
+/* Menú móvil */
+(function () {
+  var btn = document.querySelector('[data-menu-btn]'), menu = document.querySelector('[data-menu]');
+  if (!btn || !menu) return;
+  function set(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+  }
+  btn.addEventListener('click', function () { set(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 900) set(false); });
+})();
