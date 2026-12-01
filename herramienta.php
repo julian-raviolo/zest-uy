@@ -79,11 +79,11 @@ require __DIR__ . '/partials/landing-top.php';
               <option value="google">Google (búsqueda y Maps)</option>
             </select></label>
           <label class="field"><span class="field__label">Inversión mensual en anuncios ($ UYU)</span>
-            <input class="field__input" type="number" name="presupuesto" min="0" step="500" inputmode="numeric" placeholder="Ej: 15000"></label>
+            <input class="field__input" type="text" name="presupuesto" inputmode="numeric" autocomplete="off" placeholder="Ej: 15000"></label>
           <label class="field"><span class="field__label">Meta de resultados por mes (opcional)</span>
-            <input class="field__input" type="number" name="meta" min="0" step="1" inputmode="numeric" placeholder="Ej: 40 consultas"></label>
+            <input class="field__input" type="text" name="meta" inputmode="numeric" autocomplete="off" placeholder="Ej: 40 consultas"></label>
           <label class="field"><span class="field__label">Valor de una venta ($ UYU)</span>
-            <input class="field__input" type="number" name="ticket" min="0" step="100" inputmode="numeric" placeholder="Ej: 3000"></label>
+            <input class="field__input" type="text" name="ticket" inputmode="numeric" autocomplete="off" placeholder="Ej: 3000"></label>
           <label class="field"><span class="field__label">¿Cuántas consultas terminan en venta?</span>
             <select class="field__input" name="cierre">
               <option value="0.1">1 de cada 10</option>
@@ -108,7 +108,7 @@ require __DIR__ . '/partials/landing-top.php';
   <?php require __DIR__ . '/partials/landing-form.php'; ?>
 </main>
 <script>window.ZEST_TOOL = <?= json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ZEST_FORM = <?= json_encode($selfPath) ?>;</script>
-<script src="/assets/js/herramientas.js" defer></script>
+<script src="/<?= e(asset('js/herramientas.js')) ?>" defer></script>
 <?php $year = date('Y'); require __DIR__ . '/partials/footer.php'; ?>
 </body>
 </html>
