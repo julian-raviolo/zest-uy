@@ -44,6 +44,7 @@ $formTitulo = 'Elegí tu plan y hablemos';
 $formLead   = 'Contanos de tu negocio y te confirmamos el plan que mejor encaja. Si necesitás algo distinto, armamos uno a medida.';
 
 zest_session();
+$noindex = true;
 require __DIR__ . '/partials/landing-top.php';
 ?>
 <main id="contenido" class="lp lp--pack">
@@ -158,9 +159,9 @@ require __DIR__ . '/partials/landing-top.php';
         <p class="label" data-reveal><span>●</span> Cómo arrancamos</p>
         <h2 class="h2" id="como-title" data-reveal style="--d:60ms">De la primera reunión a tu primer mes</h2>
       </div>
-      <ol class="road" data-reveal>
+      <ol class="road" data-road>
         <?php foreach ($pack['pasos'] as $i => [$t, $d, $out, $time]): ?>
-        <li class="road__step" style="--i:<?= $i ?>"><span class="road__dot"><?= $i + 1 ?></span><span class="road__time"><?= e($time) ?></span><h3><?= e($t) ?></h3><p><?= e($d) ?></p><span class="road__out"><?= ico('check', 'lp-ck') ?><?= e($out) ?></span></li>
+        <li class="road__step" style="--i:<?= $i ?>"><span class="road__dot"><?= ico(['escuchar', 'planear', 'hacer', 'medir'][$i % 4]) ?></span><span class="road__time">Paso <?= $i + 1 ?> · <?= e($time) ?></span><h3><?= e($t) ?></h3><p><?= e($d) ?></p><span class="road__out"><?= ico('check', 'lp-ck') ?><?= e($out) ?></span></li>
         <?php endforeach; ?>
       </ol>
     </div>

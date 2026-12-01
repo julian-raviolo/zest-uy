@@ -79,3 +79,4 @@ $formToken = csrf_token();
   })();
 </script>
 <?php endif; ?>
+<script src="/assets/js/landings.js" defer></script>

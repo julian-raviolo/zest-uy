@@ -12,7 +12,6 @@
         <a href="#servicios">Nuestros servicios</a>
         <a href="#proceso">Cómo trabajamos</a>
         <a href="#preguntas">Preguntas sobre Zest</a>
-        <a href="pack-redes-y-web/">Pack de web y redes</a>
         <a href="blog/">Blog de marketing</a>
         <a href="#contacto">Pedí una propuesta</a>
       </nav>

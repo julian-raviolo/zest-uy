@@ -9,7 +9,6 @@ $base   = rtrim($config['site']['url'], '/');
 $urls = [
     [$base . '/', '2026-11-08'],
     [$base . '/privacidad.php', '2026-11-08'],
-    [$base . '/pack-redes-y-web/', '2026-12-01'],
 ];
 foreach (array_keys(require __DIR__ . '/includes/landings.php') as $lp) {
     $urls[] = [$base . '/servicios/' . $lp . '/', '2026-12-01'];

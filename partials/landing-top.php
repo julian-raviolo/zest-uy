@@ -26,6 +26,8 @@ $base = rtrim($site['url'], '/');
 <?php if (!empty($schema)): ?>
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 <?php endif; ?>
+<?php if (!empty($noindex)): ?><meta name="robots" content="noindex, nofollow">
+<?php endif; ?>
 <?php require __DIR__ . '/tags.php'; ?>
 </head>
 <body>

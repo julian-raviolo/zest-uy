@@ -35,18 +35,19 @@
               <li><?= ico('check', 'svc__check') ?><?= e($b) ?></li>
               <?php endforeach; ?>
             </ul>
-            <?php if (!empty($s['link'])): ?>
-            <a class="btn btn--sm more-cta" href="<?= e($s['link']['url']) ?>" target="_blank" rel="noopener"><?= e($s['link']['label']) ?> <?= ico('arrow', 'btn__ico') ?></a>
-            <?php endif; ?>
-            <?php if (isset($landingsHome[$s['id']])): ?>
-            <a class="more" href="servicios/<?= e($landingsHome[$s['id']]) ?>/" data-evento="landing_servicio">Ver cómo trabajamos<span class="sr-only">: <?= e($s['title']) ?></span> <?= ico('arrow', 'more__ico') ?></a>
-            <?php endif; ?>
-            <a class="more" href="#contacto" data-want="<?= e($s['pick']) ?>">Quiero este servicio<span class="sr-only">: <?= e($s['title']) ?></span> <?= ico('arrow', 'more__ico') ?></a>
+            <div class="svc__cta">
+              <?php if (isset($landingsHome[$s['id']])): ?>
+              <a class="btn btn--sm" href="servicios/<?= e($landingsHome[$s['id']]) ?>/" data-evento="landing_servicio">Ver cómo trabajamos<span class="sr-only">: <?= e($s['title']) ?></span> <?= ico('arrow', 'btn__ico') ?></a>
+              <?php endif; ?>
+              <?php if (!empty($s['link'])): ?>
+              <a class="btn btn--sm more-cta" href="<?= e($s['link']['url']) ?>" target="_blank" rel="noopener"><?= e($s['link']['label']) ?> <?= ico('arrow', 'btn__ico') ?></a>
+              <?php endif; ?>
+              <a class="btn btn--sm btn--ghost" href="#contacto" data-want="<?= e($s['pick']) ?>">Quiero este servicio<span class="sr-only">: <?= e($s['title']) ?></span></a>
+            </div>
           </div>
         </article>
         <?php endforeach; ?>
       </div>
     </div>
-    <p class="head__lead" data-reveal style="margin-top:32px">¿Querés web y redes en un solo pack mensual? <a class="more" href="pack-redes-y-web/">Mirá el pack desde $ 6.000 por mes <?= ico('arrow', 'more__ico') ?></a></p>
   </div>
 </section>

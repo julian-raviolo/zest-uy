@@ -112,11 +112,11 @@ require dirname(__DIR__) . '/partials/landing-top.php';
         <h2 class="h2" id="como-title" data-reveal style="--d:60ms">Así avanzamos, paso a paso</h2>
         <p class="head__lead" data-reveal style="--d:120ms">Cada etapa termina con algo concreto que podés ver y aprobar.</p>
       </div>
-      <ol class="road" data-reveal>
+      <ol class="road" data-road>
         <?php foreach ($L['pasos'] as $i => [$t, $d, $out, $time]): ?>
         <li class="road__step" style="--i:<?= $i ?>">
-          <span class="road__dot"><?= $i + 1 ?></span>
-          <span class="road__time"><?= e($time) ?></span>
+          <span class="road__dot"><?= ico(['escuchar', 'planear', 'hacer', 'medir'][$i % 4]) ?></span>
+          <span class="road__time">Paso <?= $i + 1 ?> · <?= e($time) ?></span>
           <h3><?= e($t) ?></h3>
           <p><?= e($d) ?></p>
           <span class="road__out"><?= ico('check', 'lp-ck') ?><?= e($out) ?></span>
@@ -128,18 +128,22 @@ require dirname(__DIR__) . '/partials/landing-top.php';
 
   <!-- 5 · Qué recibís y para quién -->
   <section class="lp-sec" aria-labelledby="recibis-title">
-    <div class="wrap lp-split">
-      <div data-reveal>
-        <p class="label"><span>●</span> Qué recibís</p>
-        <h2 class="h2" id="recibis-title">Resultados que podés ver</h2>
-        <ul class="lp-list">
-          <?php foreach ($L['recibis'] as $r): ?><li><?= ico('check', 'lp-ck') ?><?= e($r) ?></li><?php endforeach; ?>
-        </ul>
+    <div class="wrap">
+      <div class="head">
+        <p class="label" data-reveal><span>●</span> Qué recibís</p>
+        <h2 class="h2" id="recibis-title" data-reveal style="--d:60ms">Resultados que podés ver</h2>
       </div>
-      <div class="lp-who" data-reveal style="--d:100ms">
-        <p class="label"><span>●</span> Es para vos si…</p>
-        <?php foreach ($L['para'] as $p): ?><p class="lp-who__item"><?= e($p) ?></p><?php endforeach; ?>
-        <a class="btn btn--dark" href="#consulta">Quiero mi propuesta <?= ico('arrow', 'btn__ico') ?></a>
+      <div class="lp-split">
+        <ul class="lp-list" data-reveal>
+          <?php foreach ($L['recibis'] as $r): ?><li><span class="lp-tick"><?= ico('check') ?></span><span><?= e($r) ?></span></li><?php endforeach; ?>
+        </ul>
+        <div class="lp-who" data-reveal style="--d:100ms">
+          <p class="label"><span>●</span> Es para vos si…</p>
+          <ul class="lp-who__list">
+            <?php foreach ($L['para'] as $p): ?><li><span class="lp-tick lp-tick--dark"><?= ico('check') ?></span><span><?= e($p) ?></span></li><?php endforeach; ?>
+          </ul>
+          <a class="btn btn--dark" href="#consulta">Quiero mi propuesta <?= ico('arrow', 'btn__ico') ?></a>
+        </div>
       </div>
     </div>
   </section>

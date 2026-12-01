@@ -591,3 +591,6 @@ html:not(.js) .art .a-draw { stroke-dashoffset: 0; }
 .share--mini .share__btn { padding: 6px 11px; font-size: 13px; }
 .footer__share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; font-size: 13px; color: var(--beige-dim); }
 .share-box { margin-top: 48px; display: grid; gap: 14px; }
+
+/* Botones de cada servicio en la home */
+.svc__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
