@@ -361,3 +361,30 @@ html:not(.js) .road { --p: 1; }
 .dg-tagline { padding: 6px 14px; border-radius: 999px; background: var(--orange); color: var(--ink); font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
 .dg-feat__book { display: grid; place-items: center; }
 .dg-feat:hover .dg-cover { transform: rotate(0) scale(1.03); }
+
+/* ---- Móvil: que ninguna grilla se ensanche por su contenido ---- */
+.lp-form, .lp-fields, .dg-calc, .dg-panel, .lp-form__intro, .lp-form__form { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.lp-form .field, .dg-panel .field, .lp-fields > *, .dg-calc > * { min-width: 0; }
+.lp-form .field__input, .dg-panel .field__input { max-width: 100%; min-width: 0; }
+.lp-form select.field__input, .dg-panel select.field__input { text-overflow: ellipsis; }
+@media (min-width: 640px) { .lp-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 700px) { .dg-calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 900px) { .lp-form { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+
+/* Comparativa de planes: entra completa en el celular, sin scroll lateral escondido */
+@media (max-width: 640px) {
+  .cmpt { min-width: 0; font-size: 12.5px; table-layout: fixed; }
+  .cmpt th, .cmpt td { padding: 12px 6px; overflow-wrap: anywhere; }
+  .cmpt th:first-child, .cmpt td:first-child { padding-left: 12px; }
+  .cmpt thead th { font-size: 12.5px; letter-spacing: -.01em; }
+  .cmpt thead small { font-size: 10.5px; letter-spacing: 0; }
+  .cmpt tbody th { width: 31%; font-size: 12.5px; }
+}
+@media (max-width: 899px) { .lp-back { min-height: 44px; } }
+@media (max-width: 640px) {
+  .cmpt thead th { font-size: 11px; letter-spacing: -.02em; overflow-wrap: normal; word-break: normal; padding-inline: 3px; }
+  .cmpt thead th:first-child { padding-inline: 12px 3px; }
+  .cmpt tbody th { width: 27%; }
+  .cmpt td { padding-inline: 4px; }
+}
+@media (max-width: 340px) { .cmpt thead th { font-size: 9.5px; } .cmpt thead small { font-size: 9.5px; } }

@@ -35,5 +35,20 @@
       </div>
     </nav>
     <a class="btn btn--sm" href="#contacto">Contacto</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menú" data-menu-btn><i></i><i></i><i></i></button>
+  </div>
+  <div class="mmenu" id="mmenu" hidden data-menu>
+    <nav class="wrap mmenu__in" aria-label="Menú móvil">
+      <a href="/#servicios">Servicios</a>
+      <a href="/#proceso">Proceso</a>
+      <a href="/#preguntas">Preguntas</a>
+      <a href="/blog/">Blog</a>
+      <p class="mmenu__h">Herramientas gratuitas</p>
+      <?php foreach ($__h['herramientas'] as $__s => $__t): ?>
+      <a class="mmenu__tool" href="/herramientas/<?= e($__s) ?>/"><span class="mmenu__ico"><?= ico($__t['icono']) ?></span><span><?= e(!empty($__t['destacada']) ? 'Guía gratis: lanzá tu negocio online' : $__t['titulo']) ?></span></a>
+      <?php endforeach; ?>
+      <a class="mmenu__all" href="/herramientas/">Ver todas las herramientas →</a>
+      <a class="btn btn--block" href="/#contacto">Pedir diagnóstico gratis</a>
+    </nav>
   </div>
 </header>
