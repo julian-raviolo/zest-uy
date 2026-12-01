@@ -9,6 +9,7 @@ $formMessages = [
     'fail'  => ['error', 'No pudimos enviar el mensaje. Escribinos a ' . $email . '.'],
     'wait'  => ['error', 'Ya recibimos un mensaje tuyo. Esperá un minuto antes de volver a enviar.'],
 ];
+if (!empty($formOkMsg)) { $formMessages['ok'] = ['ok', $formOkMsg]; }
 $formMsg = $formMessages[$formStatus] ?? null;
 $formToken = csrf_token();
 ?>
@@ -31,6 +32,7 @@ $formToken = csrf_token();
         <?php if ($formMsg): ?>
         <p class="notice notice--<?= e($formMsg[0]) ?>" role="status"><?= e($formMsg[1]) ?></p>
         <?php endif; ?>
+        <?php if ($formStatus === 'ok' && !empty($formOkHtml)) { echo $formOkHtml; } ?>
         <input type="hidden" name="csrf" value="<?= e($formToken) ?>">
         <input type="hidden" name="origen" value="<?= e($formOrigen) ?>">
         <div class="hp" aria-hidden="true">
@@ -64,7 +66,7 @@ $formToken = csrf_token();
           <label class="field field--wide"><span class="field__label">Contanos qué necesitás</span>
             <textarea class="field__input" name="mensaje" rows="4" maxlength="1500" placeholder="Qué querés lograr, plazos, dudas…"></textarea></label>
         </div>
-        <button class="btn btn--block" type="submit">Enviar consulta <?= ico('arrow', 'btn__ico') ?></button>
+        <button class="btn btn--block" type="submit"><?= e($formBoton ?? 'Enviar consulta') ?> <?= ico('arrow', 'btn__ico') ?></button>
         <p class="lp-form__note">Usamos tus datos solo para responderte. <a href="privacidad.php">Política de privacidad</a>.</p>
       </form>
     </div>

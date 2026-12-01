@@ -26,11 +26,27 @@ $schema    = ['@context' => 'https://schema.org', '@type' => 'WebApplication', '
 
 $formStatus = (string) ($_GET['form'] ?? '');
 $formOrigen = 'h-' . $slug;
-$formExtra  = [['resultado', 'text', 'Resultado de la herramienta', []]];
+$formExtra  = $T['extra'] ?? [['resultado', 'text', 'Resultado de la herramienta', []]];
 $formTitulo = 'Pedí tu informe completo';
 $formLead   = 'Te mandamos el detalle de todo lo que encontramos, ordenado por prioridad y con cómo se arregla cada cosa. Gratis y sin compromiso.';
+$formOkMsg  = null; $formOkHtml = ''; $formBoton = 'Enviar consulta';
+$esPagina   = in_array($T['tipo'], ['auditoria', 'guia'], true);
+if ($T['tipo'] === 'auditoria') {
+    $formTitulo = 'Postulá tu negocio';
+    $formLead   = 'Completá los datos y contanos por qué tu negocio. Elegimos 3 por mes y te avisamos por WhatsApp o email. Si este mes no sos elegido, seguís en la lista del próximo.';
+    $formBoton  = 'Postular mi negocio';
+    $formOkMsg  = '¡Postulación recibida! Elegimos 3 negocios por mes y te avisamos por WhatsApp o email.';
+} elseif ($T['tipo'] === 'guia') {
+    $formTitulo = 'Descargá la guía gratis';
+    $formLead   = 'Dejanos tus datos y descargás la guía al instante. Te escribimos solo si tenemos algo útil para tu negocio.';
+    $formBoton  = 'Descargar la guía';
+    $formOkMsg  = '¡Listo! Tu guía ya está disponible para descargar.';
+}
 
 zest_session();
+if ($T['tipo'] === 'guia' && $formStatus === 'ok' && !empty($_SESSION['guia_ok'])) {
+    $formOkHtml = '<a class="btn btn--block dg-dl" href="/descargar-guia.php" download>Descargar la guía (PDF) ' . ico('arrow', 'btn__ico') . '</a>';
+}
 $token = csrf_token();
 $cfg = ['calc' => $T['calc'] ?? null, 'tipo' => $T['tipo'], 'modo' => $T['modo'] ?? '', 'titulo' => $T['titulo'], 'pasos' => $T['pasos'] ?? [], 'preguntas' => $T['preguntas'] ?? [], 'areas' => $T['areas'] ?? []];
 require __DIR__ . '/partials/landing-top.php';
@@ -47,6 +63,48 @@ require __DIR__ . '/partials/landing-top.php';
     </div>
   </section>
 
+  <?php if ($esPagina): ?>
+  <?php if ($T['tipo'] === 'auditoria'): ?>
+  <section class="lp-sec" aria-labelledby="aud-title">
+    <div class="wrap">
+      <div class="head"><p class="label" data-reveal><span>●</span> Qué auditamos</p><h2 class="h2" id="aud-title" data-reveal style="--d:60ms">Tres frentes, un solo informe</h2></div>
+      <div class="lp-cards lp-cards--3">
+        <?php foreach ([['web', 'Tu web', 'Velocidad, SEO, celular, medición y si convierte visitas en consultas.'], ['redes', 'Tus redes', 'Constancia, contenido, perfil y cómo responden tus mensajes.'], ['ads', 'Google y Maps', 'Tu ficha, reseñas y cómo te encuentran cuando te buscan.']] as $i => [$ic, $t, $d]): ?>
+        <article class="lp-card" data-reveal style="--d:<?= $i * 80 ?>ms"><span class="lp-ico"><?= ico($ic) ?></span><h3><?= e($t) ?></h3><p><?= e($d) ?></p></article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+  <section class="lp-sec lp-sec--road" aria-labelledby="como-title">
+    <div class="wrap">
+      <div class="head"><p class="label" data-reveal><span>●</span> Cómo funciona</p><h2 class="h2" id="como-title" data-reveal style="--d:60ms">Así es el proceso</h2></div>
+      <ol class="road road--3" data-road>
+        <?php foreach ([['escuchar', 'Postulás', 'Completás el formulario con los datos de tu negocio.', 'Te lleva 2 minutos', 'Postulación enviada'], ['planear', 'Elegimos 3 por mes', 'Revisamos las postulaciones y seleccionamos los negocios del mes.', 'Cada mes', 'Aviso por WhatsApp o email'], ['medir', 'Recibís tu informe', 'Auditamos tu web, redes y ficha, y te lo explicamos en una llamada corta.', 'Unos días después', 'Informe + llamada']] as $i => [$ic, $t, $d, $time, $out]): ?>
+        <li class="road__step" style="--i:<?= $i ?>"><span class="road__dot"><?= ico($ic) ?></span><span class="road__time">Paso <?= $i + 1 ?> · <?= e($time) ?></span><h3><?= e($t) ?></h3><p><?= e($d) ?></p><span class="road__out"><?= ico('check', 'lp-ck') ?><?= e($out) ?></span></li>
+        <?php endforeach; ?>
+      </ol>
+    </div>
+  </section>
+  <?php else: ?>
+  <section class="lp-sec" aria-labelledby="guia-title">
+    <div class="wrap dg-guia">
+      <div class="dg-guia__cover" data-reveal aria-hidden="true">
+        <div class="dg-cover"><span class="dg-cover__logo">zest.</span><span class="dg-cover__k">Guía práctica · Uruguay</span><b>Lanzá tu negocio <em>online</em> en 30 días</b><small>zest.uy</small></div>
+      </div>
+      <div data-reveal style="--d:80ms">
+        <p class="label"><span>●</span> Qué vas a encontrar</p>
+        <h2 class="h2" id="guia-title">9 páginas, 10 capítulos, cero relleno</h2>
+        <ul class="dg-toc">
+          <?php foreach (['Tu cliente y tu propuesta de valor', 'Marca mínima', 'Tu página web', 'Google y Maps', 'Redes sociales', 'Anuncios pagos', 'Medición', 'Ventas y seguimiento', 'Plan de 30 días, semana por semana', 'Checklist final'] as $i => $c): ?>
+          <li><span><?= $i + 1 ?></span><?= e($c) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <?php endif; ?>
+
+  <?php else: ?>
   <section class="lp-sec dg-tools" aria-label="<?= e($T['titulo']) ?>">
     <div class="wrap">
       <div class="dg-panel" data-reveal>
@@ -129,10 +187,12 @@ require __DIR__ . '/partials/landing-top.php';
     </div>
   </section>
 
+  <?php endif; ?>
+
   <?php require __DIR__ . '/partials/landing-form.php'; ?>
 </main>
-<script>window.ZEST_TOOL = <?= json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ZEST_FORM = <?= json_encode($selfPath) ?>;</script>
-<script src="/<?= e(asset('js/herramientas.js')) ?>" defer></script>
+<?php if (!$esPagina): ?><script>window.ZEST_TOOL = <?= json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ZEST_FORM = <?= json_encode($selfPath) ?>;</script>
+<script src="/<?= e(asset('js/herramientas.js')) ?>" defer></script><?php endif; ?>
 <?php $year = date('Y'); require __DIR__ . '/partials/footer.php'; ?>
 </body>
 </html>
