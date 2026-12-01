@@ -51,13 +51,61 @@
     return;
   }
 
+
+  // ---- Calculadora (navegador)
+  if (T.tipo === 'calc') {
+    const f = $('#calc-form'), err = $('#dg-err'), out = $('#dg-result'), C = T.calc;
+    const peso = (n) => '$ ' + Math.round(n).toLocaleString('es-UY');
+    const rango = (a, b, fmt) => { const x = fmt(a), y = fmt(b); return x === y ? x : `${x} – ${y}`; };
+    const num = (n) => Math.round(n).toLocaleString('es-UY');
+    f.addEventListener('submit', (ev) => {
+      ev.preventDefault(); err.hidden = true; out.hidden = true;
+      const v = (k) => parseFloat(f[k].value) || 0;
+      const obj = f.objetivo.value, canal = f.canal.value, pres = v('presupuesto'), meta = v('meta'), ticket = v('ticket'), cierre = parseFloat(f.cierre.value);
+      if (pres <= 0 && meta <= 0) { err.textContent = 'Completá tu inversión mensual o tu meta de resultados.'; err.hidden = false; return; }
+      if (obj === 'ventas' && ticket <= 0) { err.textContent = 'Para ventas online necesitamos el valor promedio de una venta.'; err.hidden = false; return; }
+      const nom = { consultas: 'consultas', visitas: 'llamadas o visitas', ventas: 'ventas' }[obj];
+      let bajo, alto, costoMin, costoMax;
+      // resultados por mes con la inversión dada (bajo = escenario cauteloso, alto = escenario favorable)
+      if (obj === 'ventas') {
+        const [r1, r2] = C.roas[canal]; bajo = pres * r1 / ticket; alto = pres * r2 / ticket; costoMin = ticket / r2; costoMax = ticket / r1;
+      } else {
+        [costoMin, costoMax] = C.costo[obj][canal]; bajo = pres / costoMax; alto = pres / costoMin;
+      }
+      let h = '';
+      if (pres > 0) {
+        const ventasMin = obj === 'ventas' ? bajo : bajo * cierre, ventasMax = obj === 'ventas' ? alto : alto * cierre;
+        h += `<p class="dg-host">Con una inversión de ${peso(pres)} por mes</p>
+          <div class="dg-kpis"><div class="dg-kpi"><small>${nom} por mes</small><b>${rango(bajo, alto, num)}</b></div>
+          <div class="dg-kpi"><small>costo por ${obj === 'ventas' ? 'venta' : nom.replace(/s$/, '').replace('llamadas o visitas', 'llamada o visita')}</small><b>${rango(costoMin, costoMax, peso)}</b></div>`;
+        if (obj !== 'ventas') h += `<div class="dg-kpi"><small>ventas estimadas</small><b>${rango(ventasMin, ventasMax, (n) => num(Math.max(n, 0)))}</b></div>`;
+        if (ticket > 0) h += `<div class="dg-kpi"><small>facturación estimada</small><b>${rango(ventasMin * ticket, ventasMax * ticket, peso)}</b></div>`;
+        h += '</div>';
+        if (ticket > 0) { const r1 = ventasMin * ticket / pres, r2 = ventasMax * ticket / pres; h += `<p class="dg-note">Retorno estimado: por cada $ 1 invertido volverían entre <b>$ ${r1.toFixed(1).replace('.', ',')}</b> y <b>$ ${r2.toFixed(1).replace('.', ',')}</b>.</p>`; }
+      }
+      if (meta > 0) {
+        const necMin = obj === 'ventas' ? meta * costoMin : meta * costoMin, necMax = meta * costoMax;
+        h += `<div class="dg-meta"><b>Para llegar a ${num(meta)} ${nom} por mes</b> necesitarías invertir entre <b>${peso(necMin)}</b> y <b>${peso(necMax)}</b> por mes.`;
+        if (pres > 0) { const cubre = Math.min(100, Math.round((alto / meta) * 100)); h += ` Con tu inversión actual podrías cubrir aproximadamente el <b>${cubre}%</b> de tu meta en el mejor escenario.`; }
+        h += '</div>';
+      }
+      if (pres > 0 && pres < 6000) h += '<p class="dg-note dg-note--warn">Con menos de $ 6.000 por mes las campañas suelen tener muy pocos datos para optimizarse. Conviene concentrar la inversión en un solo canal.</p>';
+      h += `<p class="dg-note">Estimación orientativa con promedios del mercado uruguayo. El resultado real depende de tu oferta, tu web, tu rubro y tu zona. La inversión en anuncios se paga aparte, directo a Google o Meta.</p>
+        <a class="btn" href="${window.ZEST_FORM}#consulta" data-informe>Quiero una propuesta de campaña ${arrow}</a>`;
+      out.innerHTML = h; out.hidden = false;
+      const resumen = `Calculadora de anuncios · Objetivo: ${nom} · Canal: ${canal} · Inversión: ${pres ? peso(pres) : '—'} · Meta: ${meta ? num(meta) : '—'} · Ticket: ${ticket ? peso(ticket) : '—'} · Estimado: ${pres ? rango(bajo, alto, num) + ' ' + nom : '—'}`;
+      wire(out, resumen, 'herramienta_informe'); ga('herramienta_resultado', { objetivo: obj }); out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    return;
+  }
+
   // ---- Tests (navegador)
-  const box = $('#q-box'), qres = $('#q-result'), Q = T.preguntas; let idx = 0; const resp = [];
+  const box = $('#q-box'), qres = $('#q-result'), Q = T.preguntas; let idx = 0; const resp = [], etiquetas = [];
   const draw = () => {
     if (idx >= Q.length) return fin();
     const [q, opts] = Q[idx];
     box.innerHTML = `<div class="dg-q__bar"><i style="width:${(idx / Q.length) * 100}%"></i></div><p class="dg-q__n">Pregunta ${idx + 1} de ${Q.length}</p><h3>${esc(q)}</h3><div class="dg-opts">${opts.map(([t, v]) => `<button type="button" class="dg-opt" data-v="${v}">${esc(t)}</button>`).join('')}</div>`;
-    box.querySelectorAll('.dg-opt').forEach((b) => b.addEventListener('click', () => { resp[idx] = +b.dataset.v; if (idx === 0) ga('herramienta_inicio'); idx++; draw(); }));
+    box.querySelectorAll('.dg-opt').forEach((b) => b.addEventListener('click', () => { resp[idx] = +b.dataset.v; etiquetas[idx] = b.textContent; if (idx === 0) ga('herramienta_inicio'); idx++; draw(); }));
   };
   const fin = () => {
     const total = resp.reduce((a, b) => a + b, 0), score = Math.round((total / (Q.length * 3)) * 100);
@@ -68,8 +116,9 @@
       <ul class="dg-finds">${mostrar.map((a) => `<li class="dg-find dg-find--${a.s < 0.4 ? 'fail' : 'warn'}"><span class="dg-dot">${a.s < 0.4 ? '✕' : '!'}</span><div><b>${esc(a.n)}</b><p>${esc(a.t)}</p></div></li>`).join('')}</ul>
       ${locked(Math.max(0, flojas.length - 2))}<button type="button" class="dg-again">Volver a hacer el test</button>`;
     qres.hidden = false; countUp(qres);
-    wire(qres, `${T.titulo} · Puntaje ${score}/100 · Áreas flojas: ${flojas.map((a) => a.n).join(', ') || 'ninguna'}`, 'herramienta_informe'); ga('herramienta_resultado', { puntaje: score });
-    qres.querySelector('.dg-again').addEventListener('click', () => { idx = 0; resp.length = 0; qres.hidden = true; box.hidden = false; draw(); });
+    const datos = Q.map((q, i) => q[2] ? ` · ${q[2]}: ${etiquetas[i]}` : '').join('');
+    wire(qres, `${T.titulo} · Puntaje ${score}/100 · Áreas flojas: ${flojas.map((a) => a.n).join(', ') || 'ninguna'}${datos}`, 'herramienta_informe'); ga('herramienta_resultado', { puntaje: score });
+    qres.querySelector('.dg-again').addEventListener('click', () => { idx = 0; resp.length = 0; etiquetas.length = 0; qres.hidden = true; box.hidden = false; draw(); });
   };
   draw();
 })();

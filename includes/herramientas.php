@@ -67,20 +67,34 @@ return [
             ],
             'areas' => [['Ficha completa', 'Completar categoría, servicios y datos de contacto para que Google te entienda.', [0, 2, 6]], ['Fotos y novedades', 'Subir fotos actuales y publicar novedades mejora tu aparición en Maps.', [1, 5]], ['Reseñas', 'Pedir y responder reseñas: son el principal factor de confianza local.', [3, 4]], ['Contacto', 'Agregar link a tu web y WhatsApp para convertir visitas en consultas.', [7]]],
         ],
+        'calculadora-anuncios' => [
+            'cat' => 'google', 'icono' => 'medir', 'tipo' => 'calc', 'tiempo' => '1 minuto',
+            'titulo' => 'Calculadora de anuncios', 'corto' => 'Con tu presupuesto y tu objetivo, estimá qué resultados podés esperar.',
+            'h1' => 'Calculá qué podés lograr con tu *inversión*', 'lead' => 'Decinos cuánto querés invertir por mes y qué querés conseguir. Te mostramos una estimación realista de resultados, o cuánto necesitarías invertir para llegar a tu meta.',
+            // Costos de referencia en pesos uruguayos por resultado (mín–máx) y retorno sobre inversión (ventas online). Son promedios orientativos.
+            'calc' => [
+                'costo' => [
+                    'consultas' => ['meta' => [70, 180], 'google' => [150, 380], 'ambos' => [100, 260]],
+                    'visitas'   => ['meta' => [90, 220], 'google' => [120, 300], 'ambos' => [100, 250]],
+                ],
+                'roas' => ['meta' => [2, 4], 'google' => [3, 6], 'ambos' => [2.5, 5]],
+            ],
+        ],
         'listo-para-anunciar' => [
             'cat' => 'google', 'icono' => 'ads', 'tipo' => 'quiz', 'tiempo' => '1 minuto',
             'titulo' => '¿Listo para anunciar?', 'corto' => 'Antes de invertir en Google o Meta, mirá si tenés las bases.',
             'h1' => '¿Estás listo para *anunciar* en Google y Meta?', 'lead' => 'Muchos anuncios fallan por lo que pasa antes y después del clic. Medí tus bases en 1 minuto.',
             'preguntas' => [
-                ['¿Tenés un objetivo y un presupuesto mensual definidos?', [['Sí, claros', 3], ['Una idea general', 1], ['No', 0]]],
+                ['¿Cuánto podés invertir por mes en anuncios?', [['Más de $ 20.000', 3], ['Entre $ 8.000 y $ 20.000', 2], ['Menos de $ 8.000', 1], ['Todavía no lo definí', 0]], 'Inversión mensual'],
                 ['¿Tenés una web o landing donde mandar el tráfico?', [['Sí, pensada para convertir', 3], ['Sí, pero es genérica', 1], ['No', 0]]],
                 ['¿Tenés medición instalada (Analytics, Pixel)?', [['Sí, con conversiones', 3], ['Solo visitas', 1], ['No', 0]]],
                 ['¿Sabés cuánto podés pagar por cada consulta o venta?', [['Sí, lo calculamos', 3], ['Más o menos', 1], ['No', 0]]],
                 ['¿Tenés fotos, videos y textos listos para los anuncios?', [['Sí, material propio', 3], ['Algo, habría que armar', 1], ['No', 0]]],
                 ['¿Alguien responde las consultas en menos de 1 hora?', [['Sí, siempre', 3], ['Depende del día', 1], ['No', 0]]],
                 ['¿Tenés una lista de clientes o seguidores para remarketing?', [['Sí, la usamos', 3], ['La tengo, sin usar', 1], ['No', 0]]],
+                ['¿Tenés un objetivo claro para tus anuncios (consultas, ventas, visitas)?', [['Sí, con una meta numérica', 3], ['Una idea general', 1], ['No', 0]]],
             ],
-            'areas' => [['Objetivo y presupuesto', 'Definir cuánto invertir y cuánto vale un cliente antes de lanzar.', [0, 3]], ['Destino y medición', 'Mandar el tráfico a una página que convierta y medir cada consulta.', [1, 2]], ['Creatividad', 'Tener piezas propias y atractivas para probar mensajes.', [4]], ['Respuesta y seguimiento', 'Responder rápido y reactivar contactos con remarketing.', [5, 6]]],
+            'areas' => [['Objetivo y presupuesto', 'Definir cuánto invertir, qué meta buscás y cuánto vale un cliente antes de lanzar.', [0, 3, 7]], ['Destino y medición', 'Mandar el tráfico a una página que convierta y medir cada consulta.', [1, 2]], ['Creatividad', 'Tener piezas propias y atractivas para probar mensajes.', [4]], ['Respuesta y seguimiento', 'Responder rápido y reactivar contactos con remarketing.', [5, 6]]],
         ],
         'test-marca' => [
             'cat' => 'negocio', 'icono' => 'branding', 'tipo' => 'quiz', 'tiempo' => '1 minuto',

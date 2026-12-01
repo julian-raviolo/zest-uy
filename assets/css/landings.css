@@ -295,3 +295,20 @@ html:not(.js) .road { --p: 1; }
 .dg-share__txt small { color: #666; text-transform: uppercase; font-size: 11px; letter-spacing: .06em; }
 .dg-share__txt b { font-size: 16px; line-height: 1.25; color: #111; }
 .dg-share__txt p { margin: 0; font-size: 14px; color: #555; line-height: 1.4; }
+
+/* ---- Calculadora ---- */
+.dg-calc { display: grid; gap: 14px; }
+@media (min-width: 700px) { .dg-calc { grid-template-columns: 1fr 1fr; } .dg-calc .field--wide { grid-column: 1 / -1; } }
+.dg-panel .field__label { color: var(--beige); }
+.dg-panel select.field__input { padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23141412' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.dg-kpis { display: grid; gap: 12px; }
+@media (min-width: 700px) { .dg-kpis { grid-template-columns: repeat(2, 1fr); } }
+.dg-kpi { padding: 18px 20px; border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 4px; }
+.dg-kpi small { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--beige-dim); }
+.dg-kpi b { font-family: var(--f-display); font-stretch: 110%; font-weight: 800; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.03em; color: var(--white); }
+.dg-kpi:first-child b { color: var(--orange); }
+.dg-meta { padding: 18px 20px; border-radius: 18px; background: rgba(255, 91, 46, .1); box-shadow: inset 0 0 0 1px rgba(255, 91, 46, .35); color: var(--beige); font-size: 16px; line-height: 1.5; }
+.dg-meta b { color: var(--white); }
+.dg-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--beige-dim); }
+.dg-note b { color: var(--beige); }
+.dg-note--warn { color: #FFB020; }
