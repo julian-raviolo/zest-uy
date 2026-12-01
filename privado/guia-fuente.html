@@ -28,90 +28,110 @@ p { margin-bottom: 2.6mm; } ul, ol { margin: 0 0 3mm 5mm; } li { margin-bottom: 
 .week b { font-family: "Archivo", sans-serif; font-stretch: 110%; font-size: 14pt; color: var(--or); }
 .small { font-size: 9pt; color: var(--dim); }
 .logo { font-family: "Archivo", sans-serif; font-stretch: 112%; font-weight: 800; font-size: 20pt; letter-spacing: -.03em; }
+.case { background: #fff; border: 1px solid var(--line); border-left: 1.6mm solid var(--or); border-radius: 3mm; padding: 4.5mm 6mm; margin: 4mm 0; }
+.case h4 { font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--or); margin-bottom: 1.6mm; }
+.case p, .case li { font-size: 10.6pt; } .case p:last-child { margin-bottom: 0; }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 3mm 0; }
+.ba > div { border-radius: 3mm; padding: 4mm 5mm; font-size: 10.6pt; } .ba .b { background: #ece7d8; } .ba .a { background: #FFE9E1; }
+.ba h5 { font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.5mm; color: var(--dim); } .ba .a h5 { color: var(--or); }
+.ba ul { margin: 0 0 0 4mm; } .ba li { margin-bottom: 1mm; }
+.stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0; }
+.stat div { background: #141412; color: var(--beige); border-radius: 3mm; padding: 4mm; text-align: center; }
+.stat b { display: block; font-family: "Archivo", sans-serif; font-stretch: 112%; font-size: 20pt; color: var(--or); line-height: 1.1; } .stat span { font-size: 8.8pt; color: #cfcabb; }
+.cover { background-size: cover; background-position: center; }
+table.cal { width: 100%; border-collapse: collapse; font-size: 10.4pt; margin: 3mm 0; } table.cal td, table.cal th { border: 1px solid var(--line); padding: 2mm 3mm; text-align: left; vertical-align: top; } table.cal th { background: #ece7d8; font-size: 9pt; letter-spacing: .06em; text-transform: uppercase; }
 </style></head><body>
-
-<!-- Portada -->
-<section class="pg dark" style="display:flex;flex-direction:column;justify-content:space-between">
+<section class="pg dark cover" style="display:flex;flex-direction:column;justify-content:space-between;background-image:url(portada.png)">
   <div class="logo">zest<span style="color:var(--or)">.</span></div>
   <div>
     <p class="kick">Guía práctica · Uruguay</p>
     <h1>Lanzá tu negocio <em>online</em> en 30 días</h1>
-    <p style="font-size:14pt;margin-top:8mm;max-width:130mm;color:#cfcabb">Un plan paso a paso para tener web, redes, Google y tus primeras consultas, sin perderte en el camino.</p>
+    <p style="font-size:14pt;margin-top:8mm;max-width:130mm;color:#cfcabb">Un plan paso a paso, con casos de ejemplo, para tener web, redes, Google y tus primeras consultas sin perderte en el camino.</p>
   </div>
   <div style="font-family:'IBM Plex Mono',monospace;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:#8c887c">zest.uy · Agencia de marketing digital 360</div>
 </section>
 
-<!-- Cómo usar + índice -->
 <section class="pg">
   <p class="kick">Antes de empezar</p><h2>Cómo usar esta guía</h2>
-  <p>Está pensada para dueños de negocio que quieren ordenar su presencia online sin ser expertos. Cada capítulo termina con una <b>lista para tildar</b>. Si hacés una cosa por día, en 30 días tenés la base funcionando.</p>
+  <p>Está pensada para dueños de negocio que quieren ordenar su presencia online sin ser expertos. Cada capítulo explica el <b>qué</b> y el <b>por qué</b>, muestra un <b>caso de ejemplo</b> y termina con una <b>lista para tildar</b>. Si hacés una cosa por día, en 30 días tenés la base funcionando.</p>
   <div class="box or"><h4>La regla de oro</h4><p style="margin:0">Primero entender a quién le vendés, después elegir dónde mostrarte, y recién al final pagar anuncios. Lo contrario es tirar plata.</p></div>
   <h3>Índice</h3>
-  <ol style="line-height:1.9;font-size:12pt;margin-left:6mm">
-    <li>Tu cliente y tu propuesta de valor</li><li>Marca mínima</li><li>Tu página web</li><li>Google y Maps</li>
-    <li>Redes sociales</li><li>Anuncios pagos</li><li>Medición</li><li>Ventas y seguimiento</li><li>Plan de 30 días</li><li>Checklist final</li>
+  <ol style="line-height:1.85;font-size:12pt;margin-left:6mm">
+    <li>Tu cliente y tu propuesta de valor</li><li>Marca mínima</li><li>Tu página web</li><li>Google y Maps</li><li>Redes sociales</li><li>Anuncios pagos</li><li>Medición</li><li>Ventas y seguimiento</li><li>Plan de 30 días</li><li>Tres casos completos (restaurante, tienda online, servicios)</li><li>Errores que más cuestan y checklist final</li>
   </ol>
-  <div class="box"><h4>Cómo se ve el resultado</h4><p style="margin:0">Al final de los 30 días: una web que explica y recibe consultas, una ficha de Google completa, 1 o 2 redes con contenido constante, medición instalada y un método para responder y cerrar ventas.</p></div>
+  <div class="box"><h4>Sobre los casos de ejemplo</h4><p style="margin:0">Los casos son <b>ilustrativos</b>: están inspirados en situaciones típicas de negocios uruguayos, pero no son clientes reales y los números son referenciales para que entiendas el método.</p></div>
   <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>2</span></div>
 </section>
 
-<!-- Cap 1 -->
 <section class="pg">
-  <div class="cap"><span class="num">1</span><h2>Tu cliente y tu propuesta de valor</h2></div>
+<div class="cap"><span class="num">1</span><h2>Tu cliente y tu propuesta de valor</h2></div>
   <p>Todo lo demás depende de esto. Si no sabés a quién le hablás, ni la mejor web ni el mejor anuncio funcionan.</p>
   <h3>Tu cliente ideal</h3>
   <p>Respondé por escrito, con la mayor precisión posible:</p>
   <ul><li>¿Quién es? (edad aproximada, zona, situación)</li><li>¿Qué problema tiene que vos resolvés?</li><li>¿Qué busca en Google o pregunta por WhatsApp antes de comprar?</li><li>¿Qué lo frena a decidir? (precio, desconfianza, tiempo)</li></ul>
   <h3>Tu propuesta de valor en una frase</h3>
   <div class="box or"><h4>Fórmula</h4><p style="margin:0"><b>Ayudo a</b> [tu cliente] <b>a</b> [lograr algo concreto] <b>con</b> [tu forma de hacerlo], <b>sin</b> [el obstáculo que temen].</p></div>
-  <p class="small">Ejemplo: “Ayudamos a familias de Pocitos a tener una casa ordenada con servicio de limpieza semanal, sin tener que coordinar ni buscar quién te cubra.”</p>
   <h3>Tu objetivo con un número</h3>
   <p>No “quiero más clientes”, sino algo medible: <b>“conseguir 30 consultas por mes y cerrar 6”</b>. Ese número va a guiar el presupuesto y los canales.</p>
+  <div class="case"><h4>Caso de ejemplo · Pastelería en Cordón</h4>
+    <p><b>Cliente ideal:</b> oficinas y equipos de trabajo de la zona que festejan cumpleaños todos los meses.</p>
+    <p><b>Propuesta:</b> “Ayudamos a equipos de oficina a festejar cumpleaños con tortas personalizadas, entregadas en el día y sin tener que coordinar nada.”</p>
+    <p><b>Objetivo:</b> 20 consultas por mes y cerrar 8 pedidos.</p></div>
   <div class="box"><h4>Para tildar</h4><ul class="ck"><li>Describí a tu cliente ideal en 5 líneas</li><li>Escribí tu propuesta de valor en una frase</li><li>Definí tu objetivo mensual con números</li></ul></div>
   <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>3</span></div>
 </section>
 
-<!-- Cap 2 -->
 <section class="pg">
-  <div class="cap"><span class="num">2</span><h2>Marca mínima</h2></div>
+<div class="cap"><span class="num">2</span><h2>Marca mínima</h2></div>
   <p>No necesitás una marca enorme para empezar, pero sí una que se vea <b>consistente</b>. La confianza se construye repitiendo lo mismo en todos lados.</p>
   <div class="cols">
-    <div><h3>Logo</h3><p>Una versión clara y una oscura, en formato PNG con fondo transparente y en vectorial (SVG o PDF). Que se lea bien pequeño, como foto de perfil.</p></div>
+    <div><h3>Logo</h3><p>Una versión clara y una oscura, en PNG con fondo transparente y en vectorial (SVG o PDF). Que se lea bien pequeño, como foto de perfil.</p></div>
     <div><h3>Colores</h3><p>Un color principal, uno de apoyo y neutros (blanco y casi negro). Guardá los códigos para usarlos siempre iguales.</p></div>
     <div><h3>Tipografía</h3><p>Una para títulos y una para textos. Dos alcanzan. Usá siempre las mismas en web, redes y papelería.</p></div>
     <div><h3>Tono de voz</h3><p>Elegí tres adjetivos (por ejemplo: cercano, claro, profesional) y escribí todo con ese tono. Decidí si tuteás o usás “usted”.</p></div>
   </div>
-  <div class="box or"><h4>Prueba rápida</h4><p style="margin:0">Poné tu logo, tu Instagram y tu web lado a lado. ¿Parecen de la misma empresa? Si la respuesta es no, ese es tu primer arreglo.</p></div>
-  <h3>Errores comunes</h3>
-  <ul><li>Cambiar colores y estilo en cada publicación.</li><li>Usar un logo borroso o con fondo blanco sobre fondos de color.</li><li>Cada red con un nombre de usuario distinto: buscá el mismo en todas.</li></ul>
+  <div class="case"><h4>Caso de ejemplo · Estudio contable</h4>
+    <div class="ba"><div class="b"><h5>Antes</h5><ul><li>Logo en Word, borroso</li><li>Instagram en verde, web en azul</li><li>Textos formales y fríos</li></ul></div><div class="a"><h5>Después</h5><ul><li>Logo vectorial claro y oscuro</li><li>Dos colores en todos lados</li><li>Tono “cercano y claro”: explican en simple</li></ul></div></div>
+    <p class="small" style="margin-top:-1mm"><b>Prueba rápida:</b> poné tu logo, tu Instagram y tu web lado a lado. ¿Parecen de la misma empresa?</p>
+    <p>Resultado: los clientes nuevos lo describen como “ordenado y de confianza”, y las piezas se arman en la mitad del tiempo.</p></div>
   <div class="box"><h4>Para tildar</h4><ul class="ck"><li>Logo en PNG y vectorial</li><li>Paleta de 3 colores con sus códigos</li><li>2 tipografías elegidas</li><li>Tres adjetivos de tono de voz</li><li>Mismo nombre de usuario en todas las redes</li></ul></div>
   <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>4</span></div>
 </section>
 
-<!-- Cap 3 -->
 <section class="pg">
-  <div class="cap"><span class="num">3</span><h2>Tu página web</h2></div>
+<div class="cap"><span class="num">3</span><h2>Tu página web</h2></div>
   <p>Tu web es el único lugar que es 100% tuyo. Para empezar, una buena <b>landing page</b> alcanza: una página clara que explique qué hacés y lleve a contactarte.</p>
   <h3>Estructura que funciona</h3>
   <ol><li><b>Arriba de todo:</b> qué hacés, para quién y un botón de contacto visible.</li><li><b>Beneficios:</b> 3 o 4 cosas concretas que ganás al elegirte.</li><li><b>Cómo funciona:</b> los pasos desde que te escriben hasta que reciben el servicio.</li><li><b>Prueba social:</b> reseñas, casos, logos de clientes, fotos reales.</li><li><b>Preguntas frecuentes:</b> las objeciones más comunes, respondidas.</li><li><b>Contacto:</b> WhatsApp, formulario, mail y dirección.</li></ol>
   <div class="cols">
     <div class="box"><h4>Imprescindible</h4><ul class="ck"><li>HTTPS (candado)</li><li>Se ve bien en el celular</li><li>Carga en menos de 3 segundos</li><li>Botón de WhatsApp</li><li>Título y descripción para Google</li></ul></div>
-    <div class="box"><h4>Errores típicos</h4><ul><li>Mucho texto y ningún botón</li><li>Fotos de banco genéricas</li><li>No decir cuánto cuesta ni cómo se contrata</li><li>Dejar la web sin actualizar años</li></ul></div>
+    <div class="box"><h4>Errores típicos</h4><ul><li>Mucho texto y ningún botón</li><li>Fotos de banco genéricas</li><li>No decir cuánto cuesta ni cómo se contrata</li><li>Web sin actualizar por años</li></ul></div>
   </div>
-  <div class="box or"><h4>Tip</h4><p style="margin:0">Mirá tu web desde el celular, con datos móviles y sin conocer el negocio. ¿Entendés en 5 segundos qué ofrecen y cómo contactarlos?</p></div>
+  <div class="case"><h4>Caso de ejemplo · Gimnasio boutique</h4>
+    <div class="ba"><div class="b"><h5>Antes</h5><ul><li>Web con 12 secciones en el menú</li><li>Sin botón de contacto visible</li><li>Se veía mal en el celular</li></ul></div><div class="a"><h5>Después</h5><ul><li>Una landing: “Probá tu primera clase gratis”</li><li>Botón de WhatsApp en cada pantalla</li><li>Horarios, precios y fotos reales</li></ul></div></div>
+    <p>Resultado ilustrativo: de 4 a 15 consultas mensuales por la web, con el mismo tráfico.</p></div>
   <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>5</span></div>
 </section>
 
-<!-- Cap 4 + 5 -->
 <section class="pg">
-  <div class="cap"><span class="num">4</span><h2>Google y Maps</h2></div>
+<div class="cap"><span class="num">4</span><h2>Google y Maps</h2></div>
   <p>Si tenés local o atendés en una zona, tu <b>ficha de Google</b> es tu vitrina: muchas personas deciden sin entrar a tu web.</p>
   <div class="cols">
     <div><h3>Completala toda</h3><ul><li>Reclamá y verificá la ficha</li><li>Categoría principal exacta</li><li>Horarios, teléfono y web al día</li><li>Servicios o productos cargados</li><li>10 fotos o más, reales y recientes</li></ul></div>
     <div><h3>Reseñas</h3><ul><li>Pedilas a cada cliente satisfecho, con el link directo</li><li>Respondé todas, también las malas</li><li>Meta inicial: 20 reseñas</li></ul></div>
   </div>
   <div class="box or"><h4>Mensaje modelo para pedir una reseña</h4><p style="margin:0">“¡Hola, [nombre]! Gracias por elegirnos 😊 Si te gustó la atención, ¿nos dejás una reseña? Nos ayuda muchísimo: [link]”</p></div>
-  <div class="cap" style="margin-top:6mm"><span class="num">5</span><h2>Redes sociales</h2></div>
+  <h3>Cómo responder una reseña negativa</h3>
+  <ol><li>Agradecé y reconocé el problema, sin discutir.</li><li>Ofrecé una solución concreta y un canal para resolverlo.</li></ol>
+  <div class="case"><h4>Caso de ejemplo · Peluquería en Pocitos</h4>
+    <div class="ba"><div class="b"><h5>Antes</h5><ul><li>4 fotos viejas y 3 reseñas</li><li>Sin horarios ni servicios</li><li>Nunca respondía</li></ul></div><div class="a"><h5>Después</h5><ul><li>25 fotos del local y trabajos</li><li>Servicios y horarios completos</li><li>Un QR en la caja que lleva a la reseña</li></ul></div></div>
+    <p>Resultado ilustrativo: en 2 meses llegó a 28 reseñas y empezó a recibir llamadas desde Maps.</p></div>
+  <div class="box"><h4>Para tildar</h4><ul class="ck"><li>Ficha verificada y completa</li><li>10 fotos subidas</li><li>5 reseñas pedidas esta semana</li><li>QR o link de reseña a la vista</li></ul></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>6</span></div>
+</section>
+
+<section class="pg">
+<div class="cap"><span class="num">5</span><h2>Redes sociales</h2></div>
   <p>No hace falta estar en todas. Elegí <b>una o dos</b> donde esté tu cliente y publicá con constancia.</p>
   <h3>Cuatro tipos de contenido</h3>
   <div class="cols">
@@ -119,13 +139,21 @@ p { margin-bottom: 2.6mm; } ul, ol { margin: 0 0 3mm 5mm; } li { margin-bottom: 
     <ul><li><b>Confiar:</b> clientes, resultados, reseñas</li><li><b>Vender:</b> ofertas y llamados a la acción</li></ul>
   </div>
   <p>Una proporción simple: <b>2 de cada 4 publicaciones educan o muestran</b>, 1 genera confianza y 1 vende. Frecuencia mínima sostenible: 3 publicaciones por semana más historias.</p>
-  <div class="box"><h4>Para tildar (capítulos 4 y 5)</h4><ul class="ck"><li>Ficha de Google verificada y completa</li><li>10 fotos subidas y 5 reseñas pedidas</li><li>1 o 2 redes elegidas, con bio clara y link a WhatsApp</li><li>Calendario de 2 semanas armado</li></ul></div>
-  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>6</span></div>
+  <h3>Tu bio, en una línea</h3>
+  <p>Qué hacés + para quién + cómo contactarte. Ejemplo: <i>“Plantas de interior fáciles de cuidar · Entregas en Montevideo · Escribinos 👇”</i></p>
+  <div class="case"><h4>Caso de ejemplo · Tienda de plantas</h4>
+    <table class="cal"><tr><th>Día</th><th>Tipo</th><th>Idea de publicación</th></tr>
+      <tr><td>Lunes</td><td>Educar</td><td>“3 plantas que sobreviven si te olvidás de regar”</td></tr>
+      <tr><td>Miércoles</td><td>Mostrar</td><td>Reel: cómo armamos un pedido en el vivero</td></tr>
+      <tr><td>Viernes</td><td>Confiar</td><td>Foto de una clienta con su planta + su comentario</td></tr>
+      <tr><td>Sábado</td><td>Vender</td><td>“Pack de 3 plantas con maceta: este fin de semana”</td></tr></table>
+    <p>Con una semana así repetida 4 veces ya tenés el mes de contenido.</p></div>
+  <div class="box"><h4>Para tildar</h4><ul class="ck"><li>1 o 2 redes elegidas, con bio clara y link a WhatsApp</li><li>Calendario de 2 semanas armado</li><li>Una publicación de cada tipo programada</li></ul></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>7</span></div>
 </section>
 
-<!-- Cap 6 + 7 -->
 <section class="pg">
-  <div class="cap"><span class="num">6</span><h2>Anuncios pagos</h2></div>
+<div class="cap"><span class="num">6</span><h2>Anuncios pagos</h2></div>
   <p>Los anuncios aceleran lo que ya funciona. <b>No arreglan</b> una web confusa ni una oferta poco clara. Conviene anunciar cuando ya tenés los capítulos 1 a 5 resueltos.</p>
   <div class="cols">
     <div class="box"><h4>Google Ads</h4><p style="margin:0">Aparece cuando alguien busca lo que vendés. Ideal si la gente ya sabe que necesita tu servicio.</p></div>
@@ -133,40 +161,119 @@ p { margin-bottom: 2.6mm; } ul, ol { margin: 0 0 3mm 5mm; } li { margin-bottom: 
   </div>
   <ul><li><b>Objetivo claro:</b> consultas por WhatsApp, llamadas, ventas o visitas.</li><li><b>Presupuesto de prueba:</b> definí un monto mensual fijo y mantenelo al menos 6 a 8 semanas antes de sacar conclusiones.</li><li><b>Un mensaje por anuncio:</b> probá 2 o 3 variantes y quedate con la que mejor responde.</li><li><b>Siempre a una página que convierta:</b> no mandes tráfico a tu portada genérica.</li></ul>
   <p class="small">La inversión en anuncios se paga directo a Google o Meta; es independiente de lo que cobre quien los gestione.</p>
-  <div class="cap" style="margin-top:6mm"><span class="num">7</span><h2>Medición</h2></div>
-  <p>Lo que no se mide no se puede mejorar. Instalá desde el día uno:</p>
-  <ul><li><b>Google Analytics:</b> cuánta gente entra y de dónde viene.</li><li><b>Pixel de Meta:</b> para medir y hacer remarketing.</li><li><b>Eventos de contacto:</b> que cada clic en WhatsApp o formulario quede registrado.</li></ul>
-  <div class="box or"><h4>Los 3 números que importan</h4><ul style="margin-bottom:0"><li><b>Costo por consulta</b> = lo invertido ÷ consultas</li><li><b>Tasa de cierre</b> = ventas ÷ consultas</li><li><b>Ticket promedio</b> = lo que gasta cada cliente</li></ul></div>
-  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>7</span></div>
-</section>
-
-<!-- Cap 8 + 9 -->
-<section class="pg">
-  <div class="cap"><span class="num">8</span><h2>Ventas y seguimiento</h2></div>
-  <p>Conseguir una consulta cuesta; perderla por falta de seguimiento es el error más caro.</p>
-  <ul><li><b>Respondé en menos de 1 hora.</b> La primera respuesta suele ganar la venta.</li><li><b>Registrá cada consulta</b> en un solo lugar (planilla o CRM): nombre, fecha, qué pidió, estado.</li><li><b>Seguimiento en 3 toques:</b> al día siguiente, a los 3 días y a la semana, siempre aportando algo útil.</li><li><b>Mensajes modelo</b> para las preguntas más repetidas: precios, plazos, formas de pago.</li><li><b>Recompra:</b> volvé a contactar a clientes anteriores con novedades.</li></ul>
-  <div class="cap" style="margin-top:6mm"><span class="num">9</span><h2>Tu plan de 30 días</h2></div>
-  <div class="week"><b>Semana 1</b><div><b>Base.</b> Cliente ideal, propuesta de valor, objetivo, logo y colores.</div></div>
-  <div class="week"><b>Semana 2</b><div><b>Presencia.</b> Web publicada, ficha de Google completa, bio de redes y primeras 5 publicaciones.</div></div>
-  <div class="week"><b>Semana 3</b><div><b>Medición y contenido.</b> Analytics y Pixel instalados, calendario de 2 semanas, primeras reseñas pedidas.</div></div>
-  <div class="week" style="border-bottom:0"><b>Semana 4</b><div><b>Activación.</b> Primer anuncio de prueba, método de seguimiento funcionando y primer reporte con los 3 números.</div></div>
+  <div class="case"><h4>Caso de ejemplo · Inmobiliaria chica</h4>
+    <p><b>Objetivo:</b> consultas por WhatsApp para alquileres. <b>Inversión de prueba:</b> $ 12.000 por mes, repartida entre Google (búsquedas “alquiler apartamento + barrio”) y Meta (público de la zona).</p>
+    <p><b>Qué probó:</b> 2 anuncios con foto real y precio visible, contra 1 con foto de banco. Ganó el de foto real y precio.</p>
+    <p><b>Qué hizo después:</b> dejó el 70% de la inversión en el anuncio ganador y pausó los demás.</p></div>
+  <div class="box or"><h4>Regla de oro de los anuncios</h4><p style="margin:0">Cambiá <b>una cosa por vez</b>. Si cambiás foto, texto y público a la vez, no sabés qué fue lo que funcionó.</p></div>
   <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>8</span></div>
 </section>
 
-<!-- Cap 10 -->
+<section class="pg">
+<div class="cap"><span class="num">7</span><h2>Medición</h2></div>
+  <p>Lo que no se mide no se puede mejorar. Instalá desde el día uno:</p>
+  <ul><li><b>Google Analytics:</b> cuánta gente entra y de dónde viene.</li><li><b>Pixel de Meta:</b> para medir y hacer remarketing.</li><li><b>Eventos de contacto:</b> que cada clic en WhatsApp o formulario quede registrado.</li></ul>
+  <div class="box or"><h4>Los 3 números que importan</h4><ul style="margin-bottom:0"><li><b>Costo por consulta</b> = lo invertido ÷ consultas</li><li><b>Tasa de cierre</b> = ventas ÷ consultas</li><li><b>Ticket promedio</b> = lo que gasta cada cliente</li></ul></div>
+  <div class="case"><h4>Caso de ejemplo · Cómo leer un mes</h4>
+    <p>Un negocio invierte <b>$ 10.000</b> en anuncios y en el mes recibe <b>40 consultas</b>. De esas cierra <b>8 ventas</b> con un ticket de <b>$ 2.500</b>.</p>
+    <div class="stat"><div><b>$ 250</b><span>costo por consulta<br>(10.000 ÷ 40)</span></div><div><b>20%</b><span>tasa de cierre<br>(8 ÷ 40)</span></div><div><b>$ 20.000</b><span>facturación<br>(8 × 2.500)</span></div></div>
+    <p>Por cada $ 1 invertido facturó $ 2. Para decidir si conviene, falta sumar el costo del producto: ahí se ve la ganancia real.</p></div>
+  <h3>Cómo usar los números</h3>
+  <ul><li>Si el <b>costo por consulta</b> es alto: mejorá el anuncio o la página de destino.</li><li>Si la <b>tasa de cierre</b> es baja: mejorá la respuesta y el seguimiento (capítulo 8).</li><li>Si el <b>ticket</b> es bajo: ofrecé packs o complementos.</li></ul>
+  <div class="box"><h4>Para tildar</h4><ul class="ck"><li>Analytics y Pixel instalados</li><li>Clic en WhatsApp registrado como evento</li><li>Planilla simple con los 3 números por mes</li></ul></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>9</span></div>
+</section>
+
+<section class="pg">
+<div class="cap"><span class="num">8</span><h2>Ventas y seguimiento</h2></div>
+  <p>Conseguir una consulta cuesta; perderla por falta de seguimiento es el error más caro.</p>
+  <ul><li><b>Respondé en menos de 1 hora.</b> La primera respuesta suele ganar la venta.</li><li><b>Registrá cada consulta</b> en un solo lugar (planilla o CRM): nombre, fecha, qué pidió, estado.</li><li><b>Seguimiento en 3 toques:</b> al día siguiente, a los 3 días y a la semana, siempre aportando algo útil.</li><li><b>Mensajes modelo</b> para las preguntas más repetidas: precios, plazos, formas de pago.</li><li><b>Recompra:</b> volvé a contactar a clientes anteriores con novedades.</li></ul>
+  <div class="case"><h4>Caso de ejemplo · Secuencia de 3 toques</h4>
+    <p><b>Día 1 (respuesta):</b> “¡Hola, Ana! Gracias por escribirnos. Te paso el presupuesto del pack de 3 plantas con maceta: $ 1.800 con envío. ¿Te lo reservo para esta semana?”</p>
+    <p><b>Día 3 (valor):</b> “Ana, te dejo una guía de cuidados para que sepas qué esperar con tu pedido 🌿 ¿Alguna duda?”</p>
+    <p><b>Día 7 (cierre):</b> “Ana, esta semana nos quedan dos cupos de entrega. ¿Querés que te reserve uno?”</p></div>
+  <h3>Plantilla simple de registro</h3>
+  <table class="cal"><tr><th>Fecha</th><th>Nombre</th><th>Qué pidió</th><th>Estado</th><th>Próximo contacto</th></tr><tr><td>03/12</td><td>Ana</td><td>Pack 3 plantas</td><td>Presupuesto enviado</td><td>06/12</td></tr><tr><td>03/12</td><td>Martín</td><td>Plantas para oficina</td><td>Nuevo</td><td>04/12</td></tr></table>
+  <div class="box"><h4>Para tildar</h4><ul class="ck"><li>Planilla de consultas creada</li><li>3 mensajes modelo guardados</li><li>Recordatorios de seguimiento en el celular</li></ul></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>10</span></div>
+</section>
+
+<section class="pg">
+<div class="cap"><span class="num">9</span><h2>Tu plan de 30 días</h2></div>
+  <p>Todo lo anterior, ordenado semana por semana. Si algo se atrasa, no pasa nada: seguí con la semana siguiente.</p>
+  <div class="week"><b>Semana 1</b><div><b>Base.</b> Cliente ideal, propuesta de valor, objetivo con números, logo, colores y tono de voz.</div></div>
+  <div class="week"><b>Semana 2</b><div><b>Presencia.</b> Web publicada con botón de WhatsApp, ficha de Google completa, bio de redes y primeras 5 publicaciones.</div></div>
+  <div class="week"><b>Semana 3</b><div><b>Medición y contenido.</b> Analytics y Pixel instalados, calendario de 2 semanas, primeras reseñas pedidas, planilla de consultas.</div></div>
+  <div class="week" style="border-bottom:0"><b>Semana 4</b><div><b>Activación.</b> Primer anuncio de prueba, seguimiento en 3 toques funcionando y primer reporte con los 3 números.</div></div>
+  <div class="box or" style="margin-top:6mm"><h4>Cómo medir tu avance</h4><ul style="margin-bottom:0"><li>Semana 1: tenés las respuestas por escrito.</li><li>Semana 2: alguien que no te conoce entiende qué hacés en 5 segundos.</li><li>Semana 3: ya sabés cuánta gente entra y cuántos te escriben.</li><li>Semana 4: tenés tu primer costo por consulta.</li></ul></div>
+  <div class="box"><h4>Después de los 30 días</h4><p style="margin:0">Repetí cada mes: revisá los 3 números, quedate con lo que funciona, probá una cosa nueva y sostené la constancia. Los resultados llegan de acumular, no de hacer todo una vez.</p></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>11</span></div>
+</section>
+
+<section class="pg">
+  <p class="kick">Tres casos completos</p><h2>Restaurante de barrio</h2>
+  <p class="small">Caso ilustrativo. No es un cliente real; los números son referenciales.</p>
+  <div class="ba"><div class="b"><h5>Punto de partida</h5><ul><li>Solo Instagram, sin ritmo</li><li>Ficha de Google sin completar</li><li>Pedidos solo por llamada</li><li>Nadie medía nada</li></ul></div><div class="a"><h5>Objetivo</h5><ul><li>Más reservas entre semana</li><li>Pedidos por WhatsApp</li><li>40 consultas por mes</li></ul></div></div>
+  <h3>Qué hicieron en 30 días</h3>
+  <div class="week"><b>Sem. 1</b><div>Definieron cliente (oficinistas del barrio al mediodía) y propuesta: “Menú del día rico y rápido, sin esperas”.</div></div>
+  <div class="week"><b>Sem. 2</b><div>Ficha de Google completa con menú, horarios y 20 fotos de platos. Landing simple con el menú y botón “Pedí por WhatsApp”.</div></div>
+  <div class="week"><b>Sem. 3</b><div>Calendario de Instagram: el menú de cada día, el detrás de escena de la cocina y reseñas. QR en las mesas para dejar reseña.</div></div>
+  <div class="week" style="border-bottom:0"><b>Sem. 4</b><div>Anuncio local de Meta con el menú del día en un radio de 2 km y presupuesto de $ 6.000 al mes.</div></div>
+  <div class="stat"><div><b>+35</b><span>consultas por WhatsApp<br>en el mes</span></div><div><b>4,7</b><span>calificación en Google<br>con 30 reseñas</span></div><div><b>$ 170</b><span>costo por consulta<br>del anuncio</span></div></div>
+  <div class="case"><h4>La lección</h4><p>El mayor salto vino de lo simple: completar la ficha, poner el botón de WhatsApp y publicar el menú todos los días. El anuncio sumó al final.</p></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>12</span></div>
+</section>
+
+<section class="pg">
+  <p class="kick">Tres casos completos</p><h2>Tienda online de ropa</h2>
+  <p class="small">Caso ilustrativo. No es un cliente real; los números son referenciales.</p>
+  <div class="ba"><div class="b"><h5>Punto de partida</h5><ul><li>Vende por Instagram con mensajes directos</li><li>Responde tarde y pierde pedidos</li><li>No sabe qué prenda se vende más</li></ul></div><div class="a"><h5>Objetivo</h5><ul><li>Ventas con menos mensajes de ida y vuelta</li><li>Un catálogo ordenado</li><li>Anuncios con retorno positivo</li></ul></div></div>
+  <h3>Qué hicieron</h3>
+  <ul><li><b>Catálogo web</b> con fotos, talles, precios y botón “Comprar por WhatsApp” en cada prenda.</li><li><b>Marca consistente:</b> misma paleta y estilo de fotos en la web y en las redes.</li><li><b>Contenido:</b> “cómo combinar”, lanzamientos y reseñas de clientas, 3 veces por semana.</li><li><b>Pixel instalado</b> para medir las compras y hacer remarketing a quien miró el catálogo.</li><li><b>Anuncios:</b> $ 15.000 al mes en Meta, con foto real y precio, y remarketing a visitantes del catálogo.</li></ul>
+  <div class="stat"><div><b>2,6x</b><span>retorno estimado<br>sobre lo invertido</span></div><div><b>$ 90</b><span>costo por visita<br>al catálogo</span></div><div><b>-40%</b><span>mensajes por<br>pedido cerrado</span></div></div>
+  <div class="case"><h4>Qué hubiera pasado sin medición</h4><p>El anuncio “de moda” parecía el mejor por la cantidad de “me gusta”, pero el que vendía era el de la campera básica con precio visible. Solo el Pixel permitió verlo y pasar el presupuesto al anuncio correcto.</p></div>
+  <div class="box or"><h4>La lección</h4><p style="margin:0">En una tienda, el catálogo ordenado y la medición valen más que mil publicaciones: ahí se decide qué vender y qué anunciar.</p></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>13</span></div>
+</section>
+
+<section class="pg">
+  <p class="kick">Tres casos completos</p><h2>Servicios profesionales</h2>
+  <p class="small">Caso ilustrativo (una psicóloga con consultorio propio). No es una clienta real; los números son referenciales.</p>
+  <div class="ba"><div class="b"><h5>Punto de partida</h5><ul><li>Se difunde solo boca a boca</li><li>Sin web ni ficha de Google</li><li>Le cuesta “mostrarse” en redes</li></ul></div><div class="a"><h5>Objetivo</h5><ul><li>8 consultas nuevas por mes</li><li>Aparecer cuando buscan “psicóloga + barrio”</li></ul></div></div>
+  <h3>Qué hicieron</h3>
+  <ul><li><b>Propuesta clara:</b> “Acompaño a adultos con ansiedad con terapia online o presencial, con horarios flexibles”.</li><li><b>Landing de una página</b> con quién es, cómo trabaja, preguntas frecuentes y un botón para reservar una primera entrevista.</li><li><b>Ficha de Google</b> con categoría exacta, horarios y reseñas pedidas con mucho cuidado y respeto.</li><li><b>Contenido educativo</b> 2 veces por semana: respuestas a dudas frecuentes, sin promesas exageradas.</li><li><b>Un anuncio de búsqueda en Google</b> con $ 5.000 al mes, solo para las palabras que dicen “psicóloga” y su barrio.</li></ul>
+  <div class="stat"><div><b>+9</b><span>consultas nuevas<br>en el mes</span></div><div><b>$ 550</b><span>costo por consulta<br>(búsqueda)</span></div><div><b>50%</b><span>tasa de cierre<br>de primera entrevista</span></div></div>
+  <div class="case"><h4>Qué la ayudó a cerrar</h4><p>Respondía en menos de una hora, con un mensaje cálido y la opción de agendar el mismo día. En servicios de confianza, la rapidez y el trato pesan tanto como el anuncio.</p></div>
+  <div class="box or"><h4>La lección</h4><p style="margin:0">En servicios, la confianza es el producto: una web clara, reseñas reales y una respuesta humana y rápida convierten mejor que cualquier promoción.</p></div>
+  <div class="foot"><span>Zest · Guía de lanzamiento online</span><span>14</span></div>
+</section>
+
 <section class="pg dark">
-  <div class="cap"><span class="num">10</span><h2 style="color:var(--beige)">Checklist final</h2></div>
-  <div class="cols" style="margin-top:6mm">
+  <p class="kick">Para llevarte</p>
+  <h2 style="color:var(--beige)">Errores que más cuestan</h2>
+  <div class="cols" style="margin-top:4mm">
+    <div class="box" style="background:#151513;border-color:#2a2a26"><h4>Pagar anuncios sin base</h4><p style="margin:0;color:#cfcabb;font-size:10.6pt">Una web confusa o sin botón desperdicia cada peso invertido.</p></div>
+    <div class="box" style="background:#151513;border-color:#2a2a26"><h4>No responder rápido</h4><p style="margin:0;color:#cfcabb;font-size:10.6pt">La primera respuesta suele ganar la venta. Pasada una hora, el interés cae.</p></div>
+    <div class="box" style="background:#151513;border-color:#2a2a26"><h4>Publicar por impulsos</h4><p style="margin:0;color:#cfcabb;font-size:10.6pt">Mejor 3 publicaciones por semana durante meses que 20 en un día.</p></div>
+    <div class="box" style="background:#151513;border-color:#2a2a26"><h4>No medir</h4><p style="margin:0;color:#cfcabb;font-size:10.6pt">Sin los 3 números no sabés qué mejorar ni cuánto podés invertir.</p></div>
+  </div>
+  <h2 style="color:var(--beige);margin-top:8mm">Checklist final</h2>
+  <div class="cols" style="margin-top:3mm">
     <div class="box" style="background:#151513;border-color:#2a2a26"><h4>Base</h4><ul class="ck"><li>Cliente ideal definido</li><li>Propuesta de valor escrita</li><li>Objetivo con números</li><li>Marca consistente</li></ul></div>
     <div class="box" style="background:#151513;border-color:#2a2a26"><h4>Presencia</h4><ul class="ck"><li>Web clara con botón de contacto</li><li>Ficha de Google completa</li><li>1 o 2 redes activas</li><li>Reseñas en marcha</li></ul></div>
     <div class="box" style="background:#151513;border-color:#2a2a26"><h4>Crecimiento</h4><ul class="ck"><li>Medición instalada</li><li>Anuncio de prueba</li><li>Presupuesto fijo mensual</li><li>Reporte mensual</li></ul></div>
     <div class="box" style="background:#151513;border-color:#2a2a26"><h4>Ventas</h4><ul class="ck"><li>Respuesta en menos de 1 hora</li><li>Registro de consultas</li><li>Seguimiento en 3 toques</li><li>Mensajes modelo listos</li></ul></div>
   </div>
-  <div style="margin-top:12mm">
-    <p class="kick">¿Querés que lo hagamos juntos?</p>
-    <h2 style="font-size:30pt;color:var(--beige)">Te ayudamos a <em>ponerlo en marcha</em></h2>
-    <p style="color:#cfcabb;max-width:140mm;margin-top:4mm">Auditamos gratis tu web, tus redes y tu ficha de Google, y te decimos por dónde empezar. Postulá en <b style="color:var(--beige)">zest.uy/herramientas/auditoria-gratis/</b> o escribinos a <b style="color:var(--beige)">hola@zest.uy</b>.</p>
-  </div>
-  <div class="foot"><span>zest.uy</span><span>9</span></div>
+  <div class="foot"><span>zest.uy</span><span>15</span></div>
 </section>
+
+<section class="pg dark" style="display:flex;flex-direction:column;justify-content:center">
+  <p class="kick">Y ahora, a ponerlo en marcha</p>
+  <h2 style="font-size:36pt;color:var(--beige)">Te ayudamos a <em>ponerlo en marcha</em></h2>
+  <p style="color:#cfcabb;max-width:150mm;margin-top:6mm;font-size:13pt">Si querés acelerar los 30 días, Zest se encarga de la web, las redes, los anuncios y la medición, con un equipo que trabaja como parte del tuyo.</p>
+  <div class="box" style="background:#151513;border-color:#2a2a26;margin-top:10mm"><h4>Auditoría gratis</h4><p style="margin:0;color:#cfcabb">Revisamos tu web, tus redes y tu ficha de Google y te decimos por dónde empezar. Postulá en <b style="color:var(--beige)">zest.uy/herramientas/auditoria-gratis/</b></p></div>
+  <div class="box" style="background:#151513;border-color:#2a2a26"><h4>Hablemos</h4><p style="margin:0;color:#cfcabb">Escribinos a <b style="color:var(--beige)">hola@zest.uy</b> o por WhatsApp desde <b style="color:var(--beige)">zest.uy</b>.</p></div>
+  <div class="foot"><span>zest.uy</span><span>16</span></div>
+</section>
+
 </body></html>

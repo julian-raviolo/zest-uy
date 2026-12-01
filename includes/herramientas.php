@@ -160,9 +160,9 @@ return [
             ],
         ],
         'guia-lanzamiento' => [
-            'cat' => 'recursos', 'icono' => 'planear', 'tipo' => 'guia', 'tiempo' => '9 páginas',
-            'titulo' => 'Guía: lanzá tu negocio online en 30 días', 'corto' => 'Un plan paso a paso, con checklists, para tener web, redes, Google y consultas.',
-            'h1' => 'Lanzá tu negocio *online* en 30 días', 'lead' => 'Una guía práctica de 9 páginas con checklists para tildar: desde definir a tu cliente hasta tu primer anuncio y el seguimiento de ventas. Descargala gratis.',
+            'cat' => 'recursos', 'icono' => 'planear', 'tipo' => 'guia', 'tiempo' => '16 páginas',
+            'titulo' => 'Guía: lanzá tu negocio online en 30 días', 'corto' => 'Un plan paso a paso, con casos de ejemplo y checklists, para tener web, redes, Google y consultas.',
+            'h1' => 'Lanzá tu negocio *online* en 30 días', 'lead' => 'Una guía práctica de 16 páginas con checklists, casos de ejemplo y un plan semana por semana: desde definir a tu cliente hasta tu primer anuncio y el seguimiento de ventas. Descargala gratis.',
             'extra' => [
                 ['rubro', 'select', 'Rubro', ['Gastronomía', 'Comercio o tienda', 'Salud y bienestar', 'Belleza y estética', 'Inmobiliaria', 'Servicios profesionales', 'Educación o cursos', 'Turismo u hotelería', 'Otro']],
                 ['etapa', 'select', '¿En qué etapa estás?', ['Estoy por empezar', 'Ya tengo negocio y poca presencia online', 'Tengo presencia pero no me trae clientes']],
