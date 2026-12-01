@@ -31,6 +31,9 @@
       ga('click_landing_wallet', { origen: 'blog', page: location.pathname });
       fb('trackCustom', 'WalletClick');
     }
+    // Landings de servicio y pack
+    if (a.dataset.evento === 'landing_servicio') ga('ver_landing_servicio', { link_url: a.href });
+    if (a.dataset.plan) { ga('select_item', { item_list_name: 'pack_redes_y_web', item_name: a.dataset.plan }); fb('trackCustom', 'PackPlan', { plan: a.dataset.plan }); }
     // Botón "Contacto" del menú
     if (a.matches('header a.btn[href="#contacto"]')) ga('clic_contacto_menu');
     // Email y Instagram

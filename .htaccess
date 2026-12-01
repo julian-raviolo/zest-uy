@@ -24,6 +24,10 @@ RedirectMatch 404 /\.git(/|$)
   # Blog: /blog/<articulo>/ -> blog/articulo.php (solo afecta a /blog/)
   RewriteRule ^blog/([a-z0-9-]+)/?$ blog/articulo.php?slug=$1 [L,QSA]
 
+  # Landings de servicios y pack mensual
+  RewriteRule ^servicios/([a-z0-9-]+)/?$ servicios/landing.php?slug=$1 [L,QSA]
+  RewriteRule ^pack-redes-y-web/?$ pack-redes-y-web.php [L,QSA]
+
   # sitemap.xml se arma solo (incluye los artículos del blog ya publicados)
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
 </IfModule>
