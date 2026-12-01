@@ -21,6 +21,13 @@ return [
             'placeholder' => 'minegocio.com.uy', 'boton' => 'Revisar mi web',
             'pasos' => ['Conectando con tu web…', 'Midiendo la velocidad…', 'Revisando cómo la ve Google…', 'Buscando medición y contacto…'],
         ],
+        'chequeo-seo' => [
+            'cat' => 'web', 'icono' => 'planear', 'tipo' => 'url', 'modo' => 'seo', 'tiempo' => '30 segundos',
+            'titulo' => 'Chequeo SEO', 'corto' => 'Pegá el link de cualquier página y mirá cómo está para Google.',
+            'h1' => '¿Qué tan bien está tu página para *Google*?', 'lead' => 'Pegá el link de tu web (o de cualquier página puntual) y revisamos 12 puntos de posicionamiento: título, descripción, contenido, indexación y más.',
+            'placeholder' => 'minegocio.com.uy/servicios', 'boton' => 'Revisar mi SEO',
+            'pasos' => ['Conectando con tu web…', 'Leyendo títulos y contenido…', 'Revisando la indexación…', 'Armando el puntaje…'],
+        ],
         'seguridad-web' => [
             'cat' => 'web', 'icono' => 'consultoria', 'tipo' => 'url', 'modo' => 'seguridad', 'tiempo' => '30 segundos',
             'titulo' => 'Chequeo de seguridad', 'corto' => 'Candado, protecciones del navegador y datos que tu web deja a la vista.',

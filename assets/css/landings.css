@@ -312,3 +312,19 @@ html:not(.js) .road { --p: 1; }
 .dg-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--beige-dim); }
 .dg-note b { color: var(--beige); }
 .dg-note--warn { color: #FFB020; }
+
+/* Tutorial: cómo copiar el link */
+.dg-how { margin-top: 14px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.dg-how summary { cursor: pointer; list-style: none; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; color: var(--white); font-size: 16px; }
+.dg-how summary::-webkit-details-marker { display: none; }
+.dg-how summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--orange); transition: transform .3s var(--ease); }
+.dg-how[open] summary::after { transform: rotate(45deg); }
+.dg-how__grid { display: grid; gap: 18px; padding: 4px 18px 6px; }
+@media (min-width: 700px) { .dg-how__grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+.dg-how h4 { margin: 0 0 8px; font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.dg-how ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.dg-how li { counter-increment: s; position: relative; padding-left: 34px; font-size: 15px; line-height: 1.45; color: var(--beige); }
+.dg-how li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: rgba(255, 91, 46, .16); color: var(--orange); }
+.dg-how kbd { padding: 1px 7px; border-radius: 6px; background: var(--card-2, #1f1f1c); box-shadow: inset 0 0 0 1px var(--line-2), 0 1px 0 var(--line-2); font-family: var(--f-mono); font-size: 13px; color: var(--white); }
+.dg-how__tip { margin: 12px 18px 16px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line); font-size: 14px; color: var(--beige-dim); }
+.dg-how__tip b { color: var(--beige); }
