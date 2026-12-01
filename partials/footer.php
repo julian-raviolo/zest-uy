@@ -12,6 +12,7 @@
         <a href="#servicios">Nuestros servicios</a>
         <a href="#proceso">Cómo trabajamos</a>
         <a href="#preguntas">Preguntas sobre Zest</a>
+        <a href="/herramientas/">Herramientas gratis</a>
         <a href="blog/">Blog de marketing</a>
         <a href="#contacto">Pedí una propuesta</a>
       </nav>

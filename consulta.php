@@ -18,6 +18,11 @@ if ($origen === 'pack') {
     $titulo = 'Pack mensual de redes y web';
     $extra  = $pack['extra'];
     array_unshift($extra, ['plan', 'select', 'Plan que te interesa', array_merge(array_column($pack['planes'], 'nombre'), ['Plan a medida (a consultar)'])]);
+} elseif (str_starts_with($origen, 'h-') && isset(($herr = require __DIR__ . '/includes/herramientas.php')['herramientas'][substr($origen, 2)])) {
+    $slugH  = substr($origen, 2);
+    $volver = '/herramientas/' . $slugH . '/';
+    $titulo = 'Herramienta: ' . $herr['herramientas'][$slugH]['titulo'];
+    $extra  = [['resultado', 'text', 'Resultado de la herramienta', []]];
 } elseif (isset($landings[$origen])) {
     $volver = '/servicios/' . $origen . '/';
     $titulo = $landings[$origen]['kicker'];
@@ -67,7 +72,7 @@ if ($nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 $respuestas = [];
 $datos = is_array($_POST['extra'] ?? null) ? $_POST['extra'] : [];
 foreach ($extra as [$clave, $tipo, $pregunta, $opciones]) {
-    $valor = is_string($datos[$clave] ?? null) ? $clean($datos[$clave], 200) : '';
+    $valor = is_string($datos[$clave] ?? null) ? $clean($datos[$clave], $clave === 'resultado' ? 700 : 200) : '';
     if ($tipo === 'select' && !in_array($valor, $opciones, true)) {
         $valor = '';
     }
