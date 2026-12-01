@@ -32,7 +32,7 @@ $formLead   = 'Te mandamos el detalle de todo lo que encontramos, ordenado por p
 
 zest_session();
 $token = csrf_token();
-$cfg = ['tipo' => $T['tipo'], 'modo' => $T['modo'] ?? '', 'titulo' => $T['titulo'], 'pasos' => $T['pasos'] ?? [], 'preguntas' => $T['preguntas'] ?? [], 'areas' => $T['areas'] ?? []];
+$cfg = ['calc' => $T['calc'] ?? null, 'tipo' => $T['tipo'], 'modo' => $T['modo'] ?? '', 'titulo' => $T['titulo'], 'pasos' => $T['pasos'] ?? [], 'preguntas' => $T['preguntas'] ?? [], 'areas' => $T['areas'] ?? []];
 require __DIR__ . '/partials/landing-top.php';
 ?>
 <body>
@@ -63,6 +63,38 @@ require __DIR__ . '/partials/landing-top.php';
         <p class="dg-hint">Es gratis y no guardamos la dirección que revisás.</p>
         <p class="notice notice--error" id="dg-err" role="alert" hidden></p>
         <div class="dg-loading" id="dg-loading" hidden><span class="dg-spin"></span><span id="dg-step"></span></div>
+        <div class="dg-result" id="dg-result" hidden></div>
+        <?php elseif ($T['tipo'] === 'calc'): ?>
+        <form class="dg-calc" id="calc-form" novalidate>
+          <label class="field"><span class="field__label">¿Qué querés conseguir? *</span>
+            <select class="field__input" name="objetivo">
+              <option value="consultas">Consultas (WhatsApp, mensajes o formulario)</option>
+              <option value="visitas">Llamadas o visitas al local</option>
+              <option value="ventas">Ventas online (compras en tu tienda)</option>
+            </select></label>
+          <label class="field"><span class="field__label">¿Dónde anunciarías? *</span>
+            <select class="field__input" name="canal">
+              <option value="ambos">Google y Meta (Instagram y Facebook)</option>
+              <option value="meta">Meta (Instagram y Facebook)</option>
+              <option value="google">Google (búsqueda y Maps)</option>
+            </select></label>
+          <label class="field"><span class="field__label">Inversión mensual en anuncios ($ UYU)</span>
+            <input class="field__input" type="number" name="presupuesto" min="0" step="500" inputmode="numeric" placeholder="Ej: 15000"></label>
+          <label class="field"><span class="field__label">Meta de resultados por mes (opcional)</span>
+            <input class="field__input" type="number" name="meta" min="0" step="1" inputmode="numeric" placeholder="Ej: 40 consultas"></label>
+          <label class="field"><span class="field__label">Valor de una venta ($ UYU)</span>
+            <input class="field__input" type="number" name="ticket" min="0" step="100" inputmode="numeric" placeholder="Ej: 3000"></label>
+          <label class="field"><span class="field__label">¿Cuántas consultas terminan en venta?</span>
+            <select class="field__input" name="cierre">
+              <option value="0.1">1 de cada 10</option>
+              <option value="0.2" selected>2 de cada 10</option>
+              <option value="0.3">3 de cada 10</option>
+              <option value="0.5">5 de cada 10</option>
+            </select></label>
+          <button class="btn btn--block field--wide" type="submit">Calcular <?= ico('arrow', 'btn__ico') ?></button>
+        </form>
+        <p class="dg-hint">Completá la inversión, la meta o ambas. Es una estimación con promedios del mercado local, no una garantía.</p>
+        <p class="notice notice--error" id="dg-err" role="alert" hidden></p>
         <div class="dg-result" id="dg-result" hidden></div>
         <?php else: ?>
         <div class="dg-q" id="q-box"></div>
