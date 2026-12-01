@@ -89,7 +89,7 @@ require __DIR__ . '/partials/landing-top.php';
   <section class="lp-sec" aria-labelledby="guia-title">
     <div class="wrap dg-guia">
       <div class="dg-guia__cover" data-reveal aria-hidden="true">
-        <div class="dg-cover"><span class="dg-cover__logo">zest.</span><span class="dg-cover__k">Guía práctica · Uruguay</span><b>Lanzá tu negocio <em>online</em> en 30 días</b><small>zest.uy</small></div>
+        <div class="dg-cover"><span class="dg-cover__logo"><?= zest_mark('#FF5B2E', '#F2EFE6', 'dg-cover__mark', '') ?><i>zest</i></span><span class="dg-cover__k">Guía práctica · Uruguay</span><b>Lanzá tu negocio <em>online</em> en 30 días</b><small>zest.uy</small></div>
       </div>
       <div data-reveal style="--d:80ms">
         <p class="label"><span>●</span> Qué vas a encontrar</p>
