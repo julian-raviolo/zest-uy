@@ -51,12 +51,13 @@ function bajar(string $url, bool $allowLocal): ?array
     for ($i = 0; $i < 4; $i++) {
         $ok = url_segura($url, $allowLocal);
         if (!$ok) { return null; }
-        $buf = '';
+        $buf = ''; $hdr = [];
         $ch = curl_init($ok);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => false, CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => 9, CURLOPT_CONNECTTIMEOUT => 5,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS, CURLOPT_USERAGENT => 'ZestDiagnostico/1.0 (+https://zest.uy)',
             CURLOPT_HTTPHEADER => ['Accept: text/html'], CURLOPT_ENCODING => '',
+            CURLOPT_HEADERFUNCTION => static function ($c, $l) use (&$hdr) { $p = explode(':', $l, 2); if (count($p) === 2) { $hdr[strtolower(trim($p[0]))] = trim($p[1]); } return strlen($l); },
             CURLOPT_WRITEFUNCTION => static function ($c, $d) use (&$buf) { $buf .= $d; return strlen($buf) > 600000 ? 0 : strlen($d); },
         ]);
         $t0 = microtime(true);
@@ -66,7 +67,7 @@ function bajar(string $url, bool $allowLocal): ?array
         $loc = (string) curl_getinfo($ch, CURLINFO_REDIRECT_URL);
         curl_close($ch);
         if ($code >= 300 && $code < 400 && $loc !== '') { $url = $loc; continue; }
-        return ['url' => $ok, 'code' => $code, 'html' => $buf, 'tiempo' => $tiempo];
+        return ['url' => $ok, 'code' => $code, 'html' => $buf, 'tiempo' => $tiempo, 'headers' => $hdr];
     }
     return null;
 }
@@ -77,6 +78,7 @@ function existe(string $url, bool $allowLocal): bool
     return $r !== null && $r['code'] === 200 && $r['html'] !== '';
 }
 
+$modo = in_array($_POST['modo'] ?? 'web', ['web', 'seguridad', 'compartir'], true) ? (string) ($_POST['modo'] ?? 'web') : 'web';
 $entrada = (string) ($_POST['url'] ?? '');
 if (!url_segura($entrada, $allowLocal)) { salir(['error' => 'No pudimos acceder a esa dirección. Revisá que esté bien escrita (por ejemplo: minegocio.com.uy).'], 422); }
 $r = bajar($entrada, $allowLocal);
@@ -98,25 +100,56 @@ $imgs  = $xp->query('//img'); $conAlt = 0;
 foreach ($imgs as $im) { if (trim((string) $im->getAttribute('alt')) !== '') { $conAlt++; } }
 $altOk = $imgs->length === 0 || $conAlt / $imgs->length >= 0.8;
 
-// [id, título, peso, estado (1 ok, 0.5 mejorable, 0 falla), qué pasa, cómo se arregla]
-$c = [];
-$c[] = ['https', 'Conexión segura (HTTPS)', 10, $u['scheme'] === 'https' ? 1 : 0, 'La web no usa HTTPS: los navegadores la marcan como “no segura” y Google la posiciona peor.', 'Activar el certificado SSL del hosting y redirigir todo a https.'];
-$c[] = ['velocidad', 'Velocidad de respuesta', 10, $r['tiempo'] < 1.2 ? 1 : ($r['tiempo'] < 2.5 ? 0.5 : 0), 'La web tarda ' . number_format($r['tiempo'], 1, ',', '') . ' segundos en responder; arriba de 2 s se pierden visitas.', 'Cache, imágenes más livianas y un hosting mejor dimensionado.'];
-$lt = mb_strlen($title);
-$c[] = ['titulo', 'Título para Google', 10, $lt >= 15 && $lt <= 65 ? 1 : ($lt > 0 ? 0.5 : 0), $lt === 0 ? 'La página no tiene título: Google muestra algo genérico.' : 'El título tiene ' . $lt . ' caracteres; lo ideal es entre 15 y 65.', 'Escribir un título claro con el rubro y la ciudad.'];
-$ld = mb_strlen($desc);
-$c[] = ['descripcion', 'Descripción en Google', 10, $ld >= 70 && $ld <= 170 ? 1 : ($ld > 0 ? 0.5 : 0), $ld === 0 ? 'No hay descripción: Google arma un texto al azar al mostrar tu web.' : 'La descripción tiene ' . $ld . ' caracteres; lo ideal es entre 70 y 170.', 'Resumir qué ofrecés y a quién en una frase que invite a hacer clic.'];
-$c[] = ['h1', 'Un título principal (H1)', 8, $h1 === 1 ? 1 : ($h1 > 1 ? 0.5 : 0), $h1 === 0 ? 'No hay un título principal visible para Google.' : 'Hay ' . $h1 . ' títulos principales; debería haber uno solo.', 'Dejar un H1 con lo más importante del negocio.'];
-$vp = $attr('//meta[@name="viewport"]/@content');
-$c[] = ['celular', 'Preparada para celular', 12, stripos($vp, 'width=device-width') !== false ? 1 : 0, 'La web no declara versión para celular: probablemente se ve diminuta en el teléfono.', 'Rediseñar con diseño adaptable (responsive).'];
-$c[] = ['imagenes', 'Imágenes con descripción (alt)', 8, $altOk ? 1 : ($conAlt > 0 ? 0.5 : 0), 'Muchas imágenes no tienen texto alternativo: pierden posicionamiento y accesibilidad.', 'Describir cada imagen importante con el alt.'];
-$og = $attr('//meta[@property="og:title"]/@content') !== '' && $attr('//meta[@property="og:image"]/@content') !== '';
-$c[] = ['compartir', 'Vista previa al compartir', 6, $og ? 1 : 0, 'Al compartir el link en WhatsApp o redes no se arma una vista previa atractiva.', 'Agregar las etiquetas Open Graph con una imagen de marca.'];
-$med = (bool) preg_match('/googletagmanager\.com|gtag\(|google-analytics\.com|fbq\(|connect\.facebook\.net/i', $html);
-$c[] = ['medicion', 'Medición instalada', 10, $med ? 1 : 0, 'No detectamos Google Analytics ni Pixel de Meta: no sabés cuánta gente entra ni de dónde.', 'Instalar Analytics y el Pixel con eventos de contacto.'];
-$cta = (bool) preg_match('#wa\.me/|api\.whatsapp\.com|href=["\']tel:|href=["\']mailto:|<form#i', $html);
-$c[] = ['contacto', 'Forma de contacto visible', 10, $cta ? 1 : 0, 'No encontramos WhatsApp, teléfono, mail ni formulario en la página principal.', 'Sumar un botón de WhatsApp y un formulario simple.'];
-$c[] = ['sitemap', 'Mapa del sitio (sitemap)', 6, existe($orig . '/sitemap.xml', $allowLocal) ? 1 : 0, 'No hay sitemap.xml: Google tarda más en encontrar todas tus páginas.', 'Generar el sitemap y enviarlo a Search Console.'];
+if ($modo === 'seguridad') {
+    $h = $r['headers'];
+    $c = [];
+    $c[] = ['https', 'Conexión segura (HTTPS)', 20, $u['scheme'] === 'https' ? 1 : 0, 'La web no usa HTTPS: el navegador la marca “no segura” y los datos viajan sin cifrar.', ''];
+    $redir = 1;
+    if (empty($u['port']) || $allowLocal) {
+        $httpUrl = 'http://' . $u['host'] . (isset($u['port']) ? ':' . $u['port'] : '') . '/';
+        $rr = $u['scheme'] === 'https' ? bajar($httpUrl, $allowLocal) : null;
+        $redir = $rr === null ? 0 : (str_starts_with($rr['url'], 'https://') ? 1 : 0);
+    }
+    $c[] = ['redireccion', 'Redirige http a https', 12, $redir, 'Entrar por http no te lleva automáticamente a la versión segura.', ''];
+    $c[] = ['hsts', 'Fuerza HTTPS (HSTS)', 12, isset($h['strict-transport-security']) ? 1 : 0, 'Falta la cabecera que obliga al navegador a usar siempre la versión segura.', ''];
+    $c[] = ['nosniff', 'Protección de tipos de archivo', 12, strtolower($h['x-content-type-options'] ?? '') === 'nosniff' ? 1 : 0, 'Falta la protección contra archivos disfrazados (X-Content-Type-Options).', ''];
+    $c[] = ['clickjacking', 'Protección contra clickjacking', 14, isset($h['x-frame-options']) || stripos($h['content-security-policy'] ?? '', 'frame-ancestors') !== false ? 1 : 0, 'Otra web podría incrustar la tuya y engañar a tus visitantes.', ''];
+    $c[] = ['referrer', 'Privacidad al enlazar (Referrer-Policy)', 8, isset($h['referrer-policy']) ? 1 : 0, 'No limitás qué datos de navegación se envían a otras webs al hacer clic.', ''];
+    $c[] = ['csp', 'Política de contenido (CSP)', 12, isset($h['content-security-policy']) ? 1 : 0.0, 'No hay una política que limite qué scripts pueden ejecutarse en tu página.', ''];
+    $tech = ($h['x-powered-by'] ?? '') . ' ' . ($h['server'] ?? '');
+    $c[] = ['tecnologia', 'No revela tecnología', 10, preg_match('/\d+\.\d+/', $tech) || isset($h['x-powered-by']) ? 0 : 1, 'El servidor muestra qué tecnología y versión usa, lo que facilita ataques dirigidos.', ''];
+} elseif ($modo === 'compartir') {
+    $img = $attr('//meta[@property="og:image"]/@content');
+    if ($img !== '' && !preg_match('#^https?://#i', $img)) { $img = $img[0] === '/' ? $orig . $img : $orig . '/' . $img; }
+    $ogt = $attr('//meta[@property="og:title"]/@content') ?: $title;
+    $ogd = $attr('//meta[@property="og:description"]/@content') ?: $desc;
+    $probs = [];
+    if ($attr('//meta[@property="og:title"]/@content') === '') { $probs[] = ['Falta el título para compartir (og:title)', 'Sin él, cada red elige un texto cualquiera de tu página.']; }
+    if ($attr('//meta[@property="og:description"]/@content') === '') { $probs[] = ['Falta la descripción (og:description)', 'La tarjeta queda sin texto o con un fragmento al azar.']; }
+    if ($img === '') { $probs[] = ['Falta la imagen (og:image)', 'Un link sin imagen recibe muchos menos clics.']; }
+    salir(['modo' => 'compartir', 'host' => $u['host'], 'titulo' => mb_substr($ogt, 0, 90), 'descripcion' => mb_substr($ogd, 0, 160), 'imagen' => $img, 'problemas' => array_map(static fn ($p) => ['titulo' => $p[0], 'detalle' => $p[1]], $probs),
+        'resumen' => 'Vista previa de ' . $u['host'] . ' · Problemas: ' . ($probs ? implode(', ', array_column($probs, 0)) : 'ninguno')]);
+} else {
+    // [id, título, peso, estado (1 ok, 0.5 mejorable, 0 falla), qué pasa, cómo se arregla]
+    $c = [];
+    $c[] = ['https', 'Conexión segura (HTTPS)', 10, $u['scheme'] === 'https' ? 1 : 0, 'La web no usa HTTPS: los navegadores la marcan como “no segura” y Google la posiciona peor.', 'Activar el certificado SSL del hosting y redirigir todo a https.'];
+    $c[] = ['velocidad', 'Velocidad de respuesta', 10, $r['tiempo'] < 1.2 ? 1 : ($r['tiempo'] < 2.5 ? 0.5 : 0), 'La web tarda ' . number_format($r['tiempo'], 1, ',', '') . ' segundos en responder; arriba de 2 s se pierden visitas.', 'Cache, imágenes más livianas y un hosting mejor dimensionado.'];
+    $lt = mb_strlen($title);
+    $c[] = ['titulo', 'Título para Google', 10, $lt >= 15 && $lt <= 65 ? 1 : ($lt > 0 ? 0.5 : 0), $lt === 0 ? 'La página no tiene título: Google muestra algo genérico.' : 'El título tiene ' . $lt . ' caracteres; lo ideal es entre 15 y 65.', 'Escribir un título claro con el rubro y la ciudad.'];
+    $ld = mb_strlen($desc);
+    $c[] = ['descripcion', 'Descripción en Google', 10, $ld >= 70 && $ld <= 170 ? 1 : ($ld > 0 ? 0.5 : 0), $ld === 0 ? 'No hay descripción: Google arma un texto al azar al mostrar tu web.' : 'La descripción tiene ' . $ld . ' caracteres; lo ideal es entre 70 y 170.', 'Resumir qué ofrecés y a quién en una frase que invite a hacer clic.'];
+    $c[] = ['h1', 'Un título principal (H1)', 8, $h1 === 1 ? 1 : ($h1 > 1 ? 0.5 : 0), $h1 === 0 ? 'No hay un título principal visible para Google.' : 'Hay ' . $h1 . ' títulos principales; debería haber uno solo.', 'Dejar un H1 con lo más importante del negocio.'];
+    $vp = $attr('//meta[@name="viewport"]/@content');
+    $c[] = ['celular', 'Preparada para celular', 12, stripos($vp, 'width=device-width') !== false ? 1 : 0, 'La web no declara versión para celular: probablemente se ve diminuta en el teléfono.', 'Rediseñar con diseño adaptable (responsive).'];
+    $c[] = ['imagenes', 'Imágenes con descripción (alt)', 8, $altOk ? 1 : ($conAlt > 0 ? 0.5 : 0), 'Muchas imágenes no tienen texto alternativo: pierden posicionamiento y accesibilidad.', 'Describir cada imagen importante con el alt.'];
+    $og = $attr('//meta[@property="og:title"]/@content') !== '' && $attr('//meta[@property="og:image"]/@content') !== '';
+    $c[] = ['compartir', 'Vista previa al compartir', 6, $og ? 1 : 0, 'Al compartir el link en WhatsApp o redes no se arma una vista previa atractiva.', 'Agregar las etiquetas Open Graph con una imagen de marca.'];
+    $med = (bool) preg_match('/googletagmanager\.com|gtag\(|google-analytics\.com|fbq\(|connect\.facebook\.net/i', $html);
+    $c[] = ['medicion', 'Medición instalada', 10, $med ? 1 : 0, 'No detectamos Google Analytics ni Pixel de Meta: no sabés cuánta gente entra ni de dónde.', 'Instalar Analytics y el Pixel con eventos de contacto.'];
+    $cta = (bool) preg_match('#wa\.me/|api\.whatsapp\.com|href=["\']tel:|href=["\']mailto:|<form#i', $html);
+    $c[] = ['contacto', 'Forma de contacto visible', 10, $cta ? 1 : 0, 'No encontramos WhatsApp, teléfono, mail ni formulario en la página principal.', 'Sumar un botón de WhatsApp y un formulario simple.'];
+    $c[] = ['sitemap', 'Mapa del sitio (sitemap)', 6, existe($orig . '/sitemap.xml', $allowLocal) ? 1 : 0, 'No hay sitemap.xml: Google tarda más en encontrar todas tus páginas.', 'Generar el sitemap y enviarlo a Search Console.'];
+}
 
 $puntaje = 0; $fallas = [];
 foreach ($c as $x) { $puntaje += (int) round($x[2] * $x[3]); if ($x[3] < 1) { $fallas[] = $x; } }

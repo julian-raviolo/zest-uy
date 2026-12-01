@@ -18,10 +18,11 @@ if ($origen === 'pack') {
     $titulo = 'Pack mensual de redes y web';
     $extra  = $pack['extra'];
     array_unshift($extra, ['plan', 'select', 'Plan que te interesa', array_merge(array_column($pack['planes'], 'nombre'), ['Plan a medida (a consultar)'])]);
-} elseif ($origen === 'diagnostico') {
-    $volver = '/diagnostico/';
-    $titulo = 'Diagnóstico gratis';
-    $extra  = [['resultado', 'text', 'Resultado del diagnóstico', []]];
+} elseif (str_starts_with($origen, 'h-') && isset(($herr = require __DIR__ . '/includes/herramientas.php')['herramientas'][substr($origen, 2)])) {
+    $slugH  = substr($origen, 2);
+    $volver = '/herramientas/' . $slugH . '/';
+    $titulo = 'Herramienta: ' . $herr['herramientas'][$slugH]['titulo'];
+    $extra  = [['resultado', 'text', 'Resultado de la herramienta', []]];
 } elseif (isset($landings[$origen])) {
     $volver = '/servicios/' . $origen . '/';
     $titulo = $landings[$origen]['kicker'];
