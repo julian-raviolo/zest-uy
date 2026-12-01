@@ -22,7 +22,7 @@ if ($origen === 'pack') {
     $slugH  = substr($origen, 2);
     $volver = '/herramientas/' . $slugH . '/';
     $titulo = 'Herramienta: ' . $herr['herramientas'][$slugH]['titulo'];
-    $extra  = [['resultado', 'text', 'Resultado de la herramienta', []]];
+    $extra  = $herr['herramientas'][$slugH]['extra'] ?? [['resultado', 'text', 'Resultado de la herramienta', []]];
 } elseif (isset($landings[$origen])) {
     $volver = '/servicios/' . $origen . '/';
     $titulo = $landings[$origen]['kicker'];
@@ -113,6 +113,7 @@ $subject = '=?UTF-8?B?' . base64_encode('Consulta · ' . $titulo . ' · ' . $nom
 $ok = @mail($config['mail']['to'], $subject, $body, $headers, '-f' . $config['mail']['from']);
 
 $_SESSION['last_sent'] = time();
+if (($slugH ?? '') === 'guia-lanzamiento') { $_SESSION['guia_ok'] = true; }
 unset($_SESSION['csrf']);
 
 volver($volver, $ok || $saved ? 'ok' : 'fail');

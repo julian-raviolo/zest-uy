@@ -328,3 +328,22 @@ html:not(.js) .road { --p: 1; }
 .dg-how kbd { padding: 1px 7px; border-radius: 6px; background: var(--card-2, #1f1f1c); box-shadow: inset 0 0 0 1px var(--line-2), 0 1px 0 var(--line-2); font-family: var(--f-mono); font-size: 13px; color: var(--white); }
 .dg-how__tip { margin: 12px 18px 16px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line); font-size: 14px; color: var(--beige-dim); }
 .dg-how__tip b { color: var(--beige); }
+
+/* ---- Auditoría y guía ---- */
+.lp-cards--3 { grid-template-columns: 1fr; }
+@media (min-width: 800px) { .lp-cards--3 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .road--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .road--3::before, .road--3::after { right: calc(33.33% - 26px); } }
+.dg-guia { display: grid; gap: 36px; align-items: center; }
+@media (min-width: 900px) { .dg-guia { grid-template-columns: .8fr 1.2fr; gap: 64px; } }
+.dg-guia__cover { display: grid; place-items: center; }
+.dg-cover { width: min(300px, 80%); aspect-ratio: 210 / 297; padding: 26px 24px; border-radius: 6px; background: #0A0A09; box-shadow: inset 0 0 0 1px var(--line-2), 0 40px 80px -30px rgba(255, 91, 46, .45), 14px 14px 0 -2px #1b1b18; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-3deg); transition: transform .5s var(--ease); }
+.dg-cover:hover { transform: rotate(0); }
+.dg-cover__logo { font-family: var(--f-display); font-weight: 800; font-size: 20px; color: var(--white); }
+.dg-cover__k { font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-top: auto; }
+.dg-cover b { margin: 8px 0 18px; font-family: var(--f-display); font-stretch: 112%; font-weight: 800; font-size: 30px; line-height: 1.02; letter-spacing: -.03em; color: var(--white); }
+.dg-cover em { font-style: normal; color: var(--orange); }
+.dg-cover small { font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--beige-dim); }
+.dg-toc { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+.dg-toc li { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--white); font-size: 16px; }
+.dg-toc span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 91, 46, .16); color: var(--orange); font-size: 13px; font-weight: 700; }
+.dg-dl { margin-bottom: 4px; }

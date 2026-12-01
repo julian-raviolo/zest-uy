@@ -12,6 +12,7 @@ return [
         'redes'   => ['Redes sociales',       'redes',       'Medí si tus redes están trabajando para vender.'],
         'google'  => ['Google y anuncios',    'ads',         'Aparecer cuando te buscan y anunciar sin tirar plata.'],
         'negocio' => ['Marca, ventas y más',  'consultoria', 'Los cimientos del negocio: marca, seguimiento y tiempo.'],
+        'recursos' => ['Auditoría y guías',   'planear',     'Ayuda concreta de nuestro equipo, sin costo.'],
     ],
     'herramientas' => [
         'diagnostico-web' => [
@@ -146,6 +147,26 @@ return [
                 ['¿Usás IA para redactar, resumir o analizar?', [['Sí, a diario', 3], ['Probé alguna vez', 1], ['No', 0]]],
             ],
             'areas' => [['Atención al cliente', 'Respuestas y bienvenidas automáticas para no perder consultas.', [0, 4]], ['Gestión interna', 'Eliminar reportes y copiados manuales conectando tus herramientas.', [1, 2, 3]], ['Inteligencia artificial', 'Sumar IA para redactar y analizar más rápido.', [5]]],
+        ],
+        'auditoria-gratis' => [
+            'cat' => 'recursos', 'icono' => 'consultoria', 'tipo' => 'auditoria', 'tiempo' => '2 minutos',
+            'titulo' => 'Auditoría gratis del mes', 'corto' => 'Auditamos gratis la web, las redes y la ficha de Google de 3 negocios por mes.',
+            'h1' => 'Auditamos *gratis* tu presencia online', 'lead' => 'Cada mes elegimos 3 negocios y revisamos a fondo su web, sus redes y su ficha de Google. Te entregamos un informe con qué mejorar y en qué orden.',
+            'extra' => [
+                ['web', 'text', 'Link de tu web (si tenés)', []],
+                ['redes', 'text', 'Tu Instagram o Facebook', []],
+                ['rubro', 'select', 'Rubro', ['Gastronomía', 'Comercio o tienda', 'Salud y bienestar', 'Belleza y estética', 'Inmobiliaria', 'Servicios profesionales', 'Educación o cursos', 'Turismo u hotelería', 'Otro']],
+                ['mejorar', 'select', '¿Qué querés mejorar primero?', ['Mi web', 'Mis redes sociales', 'Aparecer en Google y Maps', 'Hacer anuncios', 'No sé, quiero un panorama general']],
+            ],
+        ],
+        'guia-lanzamiento' => [
+            'cat' => 'recursos', 'icono' => 'planear', 'tipo' => 'guia', 'tiempo' => '9 páginas',
+            'titulo' => 'Guía: lanzá tu negocio online en 30 días', 'corto' => 'Un plan paso a paso, con checklists, para tener web, redes, Google y consultas.',
+            'h1' => 'Lanzá tu negocio *online* en 30 días', 'lead' => 'Una guía práctica de 9 páginas con checklists para tildar: desde definir a tu cliente hasta tu primer anuncio y el seguimiento de ventas. Descargala gratis.',
+            'extra' => [
+                ['rubro', 'select', 'Rubro', ['Gastronomía', 'Comercio o tienda', 'Salud y bienestar', 'Belleza y estética', 'Inmobiliaria', 'Servicios profesionales', 'Educación o cursos', 'Turismo u hotelería', 'Otro']],
+                ['etapa', 'select', '¿En qué etapa estás?', ['Estoy por empezar', 'Ya tengo negocio y poca presencia online', 'Tengo presencia pero no me trae clientes']],
+            ],
         ],
         'test-negocio-online' => [
             'cat' => 'negocio', 'icono' => 'planear', 'tipo' => 'quiz', 'tiempo' => '1 minuto',
