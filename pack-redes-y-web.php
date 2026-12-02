@@ -16,7 +16,7 @@ $fmt = static fn (int $n): string => number_format($n, 0, ',', '.');
 $minimo = min(array_column($pack['planes'], 'precio'));
 
 $pageTitle = 'Pack mensual de redes sociales y página web en Uruguay | Zest';
-$pageDesc  = 'Web propia con dominio y hosting más gestión de redes sociales, por un precio fijo al mes. Desde $ ' . $fmt($minimo) . ' mensuales, con contrato anual.';
+$pageDesc  = 'Web propia con dominio y hosting más gestión de redes sociales, por un precio fijo al mes. Desde $ ' . $fmt($minimo) . ' mensuales, con contrato mínimo de 6 meses.';
 $canonical = $base . '/pack-redes-y-web/';
 $selfPath  = '/pack-redes-y-web/';
 $schema = ['@context' => 'https://schema.org', '@graph' => [
@@ -53,10 +53,10 @@ require __DIR__ . '/partials/landing-top.php';
   <section class="lp-hero" aria-labelledby="lp-h1">
     <div class="wrap lp-hero__grid">
       <div class="lp-hero__copy">
-        <p class="label" data-reveal><span>●</span> Pack mensual · contrato anual</p>
+        <p class="label" data-reveal><span>●</span> Pack mensual · contrato mínimo de 6 meses</p>
         <h1 class="lp-h1" id="lp-h1" data-reveal style="--d:60ms">Tu web y tus redes, resueltas por <em>un precio fijo</em> al mes</h1>
         <p class="lp-lead" data-reveal style="--d:120ms">Web propia con dominio y hosting, más gestión de redes sociales con contenido todos los meses. Un equipo, una cuota y cero vueltas.</p>
-        <div class="lp-price-hint" data-reveal style="--d:160ms">Desde <strong>$&nbsp;<?= $fmt($minimo) ?></strong> por mes <span>· contratando el servicio anual</span></div>
+        <div class="lp-price-hint" data-reveal style="--d:160ms">Desde <strong>$&nbsp;<?= $fmt($minimo) ?></strong> por mes <span>· contrato mínimo de 6 meses</span></div>
         <div class="lp-cta" data-reveal style="--d:200ms">
           <a class="btn" href="<?= e($selfPath) ?>#planes">Ver los planes <?= ico('arrow', 'btn__ico') ?></a>
           <a class="btn btn--ghost" href="<?= e($selfPath) ?>#consulta">Hablar con Zest</a>
@@ -108,7 +108,7 @@ require __DIR__ . '/partials/landing-top.php';
       <div class="head">
         <p class="label" data-reveal><span>●</span> Planes</p>
         <h2 class="h2" id="planes-title" data-reveal style="--d:60ms">Tres planes para crecer a tu ritmo</h2>
-        <p class="head__lead" data-reveal style="--d:120ms">Precios en pesos uruguayos, por mes, con contrato anual. La inversión en anuncios se paga aparte, directo a Google o Meta.</p>
+        <p class="head__lead" data-reveal style="--d:120ms">Precios en pesos uruguayos, por mes, con contrato mínimo de 6 meses. La inversión en anuncios se paga aparte, directo a Google o Meta.</p>
       </div>
       <div class="plans">
         <?php foreach ($pack['planes'] as $i => $p): ?>
@@ -117,7 +117,7 @@ require __DIR__ . '/partials/landing-top.php';
           <h3 class="plan__name"><?= e($p['nombre']) ?></h3>
           <p class="plan__lead"><?= e($p['bajada']) ?></p>
           <p class="plan__price"><span>$</span><b><?= $fmt($p['precio']) ?></b><small>/ mes</small></p>
-          <p class="plan__annual">Precio con contrato anual (12 meses)</p>
+          <p class="plan__annual">Precio con contrato mínimo de 6 meses</p>
           <div class="plan__group"><h4>Tu web</h4><ul><?php foreach ($p['web'] as $x): ?><li><?= ico('check', 'lp-ck') ?><?= e($x) ?></li><?php endforeach; ?></ul></div>
           <div class="plan__group"><h4>Tus redes</h4><ul><?php foreach ($p['redes'] as $x): ?><li><?= ico('check', 'lp-ck') ?><?= e($x) ?></li><?php endforeach; ?></ul></div>
           <div class="plan__group"><h4>Y además</h4><ul><?php foreach ($p['extra'] as $x): ?><li><?= ico('check', 'lp-ck') ?><?= e($x) ?></li><?php endforeach; ?></ul></div>

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Pack mensual de redes sociales + web (contrato anual). Lo usan pack-redes-y-web.php y consulta.php. */
+/** Pack mensual de redes sociales + web (contrato mínimo de 6 meses). Lo usan pack-redes-y-web.php y consulta.php. */
 return [
     'planes' => [
         [
@@ -51,7 +51,7 @@ return [
         ['Reporte y ajuste', 'Te mostramos qué funcionó y ajustamos el mes siguiente. Si hace falta, cambiás de plan.', 'Reporte mensual', 'Cierre de mes'],
     ],
     'faq' => [
-        ['¿Qué significa que sea anual?', 'El pack se contrata por 12 meses y se paga mes a mes, con un precio fijo. Eso nos permite trabajar con constancia, que es lo que hace que las redes y la web den resultado.'],
+        ['¿Qué significa contrato mínimo de 6 meses?', 'El pack se contrata por un mínimo de 6 meses y se paga mes a mes, con un precio fijo. Eso nos permite trabajar con constancia, que es lo que hace que las redes y la web den resultado.'],
         ['¿Qué incluye exactamente la web del plan Emprendedor?', 'Una landing page propia: una página clara con tu oferta, tus datos y un botón para que te escriban. Incluye dominio, hosting y diseño con tu marca. Si necesitás más páginas, el plan Crecimiento llega a 5.'],
         ['¿Los anuncios están incluidos?', 'La gestión de los anuncios sí, en los planes que los incluyen. La inversión publicitaria se paga aparte, directo a Google o Meta, y la definimos con vos.'],
         ['¿Puedo cambiar de plan?', 'Sí. Podés subir de plan cuando tu negocio lo necesite. Si buscás algo distinto a estos tres planes, armamos uno a medida.'],
